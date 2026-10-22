@@ -354,6 +354,49 @@
                         ></textarea>
                     </div>
                     <div class="gb-form-footer">
+                        <div class="gb-emoji-wrap">
+                            <button
+                                type="button"
+                                id="gb-emoji-btn"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-controls="gb-emoji-panel"
+                                title="Emoticons"
+                            >
+                                <img
+                                    src="/assets/images/emoticons/smile.png"
+                                    alt=""
+                                    width="19"
+                                    height="19"
+                                    draggable="false"
+                                >
+                            </button>
+                            <div
+                                class="window active gb-emoji-panel"
+                                id="gb-emoji-panel"
+                                hidden
+                            >
+                                <div class="title-bar">
+                                    <div class="title-bar-text">Emoticons</div>
+                                </div>
+                                <div class="window-body has-scrollbar" id="gb-emoji-scroll">
+                                    <fieldset>
+                                        <legend>Usados agora</legend>
+                                        <div
+                                            class="gb-emoji-grid"
+                                            id="gb-emoji-recent"
+                                        ></div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Fixos</legend>
+                                        <div
+                                            class="gb-emoji-grid"
+                                            id="gb-emoji-pinned"
+                                        ></div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
                         <span class="gb-error" id="gb-form-error"></span>
                         <button type="submit" id="gb-submit-btn" class="default">Enviar</button>
                     </div>

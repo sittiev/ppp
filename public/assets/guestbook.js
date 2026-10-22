@@ -1,12 +1,20 @@
 (() => {
     var POLL_MS = 30000;
     var LOOP_MS = 8000;
+    var RECENT_KEY = "gb-recent-emoticons";
+    var RECENT_MAX = 11;
+    var EMOTICON_BASE = "/assets/images/emoticons/";
 
     var dialog = document.getElementById("guestbook-dialog");
     var overlay = document.getElementById("gb-danmaku-overlay");
     var messages = document.getElementById("gb-messages");
     var form = document.getElementById("guestbook-form");
     var closeBtn = document.getElementById("gb-dialog-close");
+    var emojiBtn = document.getElementById("gb-emoji-btn");
+    var emojiPanel = document.getElementById("gb-emoji-panel");
+    var emojiRecent = document.getElementById("gb-emoji-recent");
+    var emojiPinned = document.getElementById("gb-emoji-pinned");
+    var textarea = document.getElementById("gb-message");
 
     if (!dialog || !overlay || !messages || !form) return;
 
@@ -16,46 +24,111 @@
     var knownIds = {};
     var danmakuPool = [];
 
-    function esc(s) {
-        var d = document.createElement("div");
-        d.textContent = s;
-        return d.innerHTML;
+    function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    var emoticonMap =
+        typeof window.GB_EMOTICONS === "object" && window.GB_EMOTICONS
+            ? window.GB_EMOTICONS
+            : {};
+    var pinnedAliases = Array.isArray(window.GB_PINNED_EMOTICONS)
+        ? window.GB_PINNED_EMOTICONS
+        : [];
+    var emoticonLookup = {};
+    var emoticonPattern = null;
+
+    (function buildEmoticons() {
+        var aliases = Object.keys(emoticonMap);
+        if (!aliases.length) return;
+        for (var i = 0; i < aliases.length; i++) {
+            emoticonLookup[aliases[i]] = emoticonMap[aliases[i]];
+            var lower = aliases[i].toLowerCase();
+            if (!emoticonLookup[lower])
+                emoticonLookup[lower] = emoticonMap[aliases[i]];
+        }
+        var keys = Object.keys(emoticonLookup).sort(
+            (a, b) => b.length - a.length,
+        );
+        emoticonPattern = new RegExp(keys.map(escapeRegExp).join("|"), "g");
+    })();
+
+    function emoticonImg(alias, file) {
+        var img = document.createElement("img");
+        img.className = "gb-emoji";
+        img.src = EMOTICON_BASE + file;
+        img.alt = alias;
+        img.width = 19;
+        img.height = 19;
+        img.loading = "lazy";
+        img.draggable = false;
+        return img;
+    }
+
+    function appendEmoticons(parent, text) {
+        if (!emoticonPattern) {
+            parent.textContent = text;
+            return;
+        }
+        emoticonPattern.lastIndex = 0;
+        var last = 0;
+        var match = emoticonPattern.exec(text);
+        while (match !== null) {
+            if (match.index > last) {
+                parent.appendChild(
+                    document.createTextNode(text.slice(last, match.index)),
+                );
+            }
+            var file =
+                emoticonLookup[match[0]] ||
+                emoticonLookup[match[0].toLowerCase()];
+            if (file) {
+                parent.appendChild(emoticonImg(match[0], file));
+            } else {
+                parent.appendChild(document.createTextNode(match[0]));
+            }
+            last = match.index + match[0].length;
+            match = emoticonPattern.exec(text);
+        }
+        if (last < text.length) {
+            parent.appendChild(document.createTextNode(text.slice(last)));
+        }
     }
 
     function addToPool(author, text) {
         danmakuPool.push({ author: author, text: text });
     }
 
-    function emitRandom() {
-        if (!danmaku || !danmakuPool.length) return;
-        var item = danmakuPool[Math.floor(Math.random() * danmakuPool.length)];
-        danmaku.emit({
-            text: `${item.author}: ${item.text}`,
-            style: DANMAKU_STYLE,
-        });
+    function liveMessage(author, text) {
+        var line = document.createElement("span");
+        line.className = "gb-live-msg";
+        var who = document.createElement("strong");
+        who.textContent = `${author}: `;
+        line.appendChild(who);
+        appendEmoticons(line, text);
+        return line;
     }
 
     function emitToDanmaku(author, text) {
         if (!danmaku) return;
-        danmaku.emit({ text: `${author}: ${text}`, style: DANMAKU_STYLE });
+        try {
+            danmaku.emit({
+                render: () => liveMessage(author, text),
+            });
+        } catch (_) {}
     }
 
-    var DANMAKU_STYLE = {
-        font: "32px Arial",
-        textAlign: "start",
-        lineWidth: 2.0,
-        fillStyle: "#ffffff",
-        strokeStyle: "#000000",
-        direction: "inherit",
-        textBaseline: "bottom",
-    };
+    function emitRandom() {
+        if (!danmaku || !danmakuPool.length) return;
+        var item = danmakuPool[Math.floor(Math.random() * danmakuPool.length)];
+        emitToDanmaku(item.author, item.text);
+    }
 
     function initDanmaku() {
         if (typeof Danmaku === "undefined" || danmaku) return;
         try {
             danmaku = new Danmaku({
                 container: overlay,
-                engine: "canvas",
                 speed: 100,
             });
         } catch (_) {
@@ -65,15 +138,6 @@
                 danmaku = null;
             }
         }
-    }
-
-    function _destroyDanmaku() {
-        if (!danmaku) return;
-        try {
-            if (typeof danmaku.clear === "function") danmaku.clear();
-            if (typeof danmaku.destroy === "function") danmaku.destroy();
-        } catch (_) {}
-        danmaku = null;
     }
 
     function fetchEntries() {
@@ -93,26 +157,39 @@
         return "agora";
     }
 
-    function buildEntryHtml(e) {
-        var time = formatShortAgo(e.createdAt);
+    function buildEntryElement(entry) {
+        var wrap = document.createElement("div");
+        wrap.className = "gb-msg";
+        wrap.setAttribute("data-id", String(entry.id));
 
-        return (
-            '<div class="gb-msg" data-id="' +
-            esc(String(e.id)) +
-            '">' +
-            '<div class="gb-msg-header">' +
-            '<span class="gb-msg-author">' +
-            esc(e.authorName) +
-            "</span>" +
-            '<span class="gb-msg-time">' +
-            esc(time) +
-            "</span>" +
-            "</div>" +
-            '<p class="gb-msg-text">' +
-            esc(e.message) +
-            "</p>" +
-            "</div>"
-        );
+        var header = document.createElement("div");
+        header.className = "gb-msg-header";
+        var author = document.createElement("span");
+        author.className = "gb-msg-author";
+        author.textContent = entry.authorName;
+        var time = document.createElement("span");
+        time.className = "gb-msg-time";
+        time.textContent = formatShortAgo(entry.createdAt);
+        header.appendChild(author);
+        header.appendChild(time);
+
+        var text = document.createElement("p");
+        text.className = "gb-msg-text";
+        appendEmoticons(text, entry.message);
+
+        wrap.appendChild(header);
+        wrap.appendChild(text);
+        return wrap;
+    }
+
+    function restoreAliases(root) {
+        var imgs = root.querySelectorAll("img.gb-emoji");
+        for (var i = 0; i < imgs.length; i++) {
+            imgs[i].replaceWith(
+                document.createTextNode(imgs[i].getAttribute("alt") || ""),
+            );
+        }
+        return root.textContent;
     }
 
     function loadInitialMessages() {
@@ -128,7 +205,7 @@
                 for (var i = 0; i < entries.length; i++) {
                     var e = entries[i];
                     knownIds[String(e.id)] = true;
-                    messages.insertAdjacentHTML("beforeend", buildEntryHtml(e));
+                    messages.appendChild(buildEntryElement(e));
                 }
                 messages.scrollTop = messages.scrollHeight;
             })
@@ -150,10 +227,7 @@
                         addToPool(e.authorName, e.message);
                         emitToDanmaku(e.authorName, e.message);
                         if (dialog.open) {
-                            messages.insertAdjacentHTML(
-                                "beforeend",
-                                buildEntryHtml(e),
-                            );
+                            messages.appendChild(buildEntryElement(e));
                             messages.scrollTop = messages.scrollHeight;
                         }
                     }
@@ -187,17 +261,139 @@
     }
 
     function openDialog() {
-        if (dialog.open) return;
-        loadInitialMessages();
-        dialog.showModal();
+        if (!dialog.open) loadInitialMessages();
+        window.openWindow(dialog);
     }
 
     function closeDialog() {
-        if (!dialog.open) return;
-        dialog.close();
-        form.reset();
+        if (!dialog.open || dialog.classList.contains("is-closing")) return;
         var errEl = document.getElementById("gb-form-error");
-        if (errEl) errEl.textContent = "";
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            dialog.close();
+            form.reset();
+            if (errEl) errEl.textContent = "";
+            return;
+        }
+        dialog.classList.add("is-closing");
+        setTimeout(() => {
+            dialog.classList.remove("is-closing");
+            if (dialog.open) dialog.close();
+            form.reset();
+            if (errEl) errEl.textContent = "";
+        }, 150);
+    }
+
+    function getRecent() {
+        try {
+            var saved = JSON.parse(localStorage.getItem(RECENT_KEY));
+            if (!Array.isArray(saved)) return [];
+            return saved.filter(
+                (alias) => typeof alias === "string" && emoticonLookup[alias],
+            );
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function saveRecent(alias) {
+        var list = getRecent().filter((item) => item !== alias);
+        list.unshift(alias);
+        try {
+            localStorage.setItem(
+                RECENT_KEY,
+                JSON.stringify(list.slice(0, RECENT_MAX)),
+            );
+        } catch (_) {}
+        renderPicker();
+    }
+
+    function insertAlias(alias) {
+        if (!textarea) return;
+        var value = textarea.value;
+        var start =
+            typeof textarea.selectionStart === "number"
+                ? textarea.selectionStart
+                : value.length;
+        var end =
+            typeof textarea.selectionEnd === "number"
+                ? textarea.selectionEnd
+                : value.length;
+        textarea.value = value.slice(0, start) + alias + value.slice(end);
+        textarea.focus();
+        try {
+            textarea.setSelectionRange(
+                start + alias.length,
+                start + alias.length,
+            );
+        } catch (_) {}
+        saveRecent(alias);
+    }
+
+    function emojiCell(alias) {
+        var file = emoticonLookup[alias];
+        if (!file) return null;
+        var cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "gb-emoji-cell";
+        cell.title = alias;
+        cell.setAttribute("aria-label", `Emoticon ${alias}`);
+        cell.appendChild(emoticonImg(alias, file));
+        cell.addEventListener("click", () => insertAlias(alias));
+        return cell;
+    }
+
+    function renderPicker() {
+        if (!emojiRecent || !emojiPinned) return;
+        emojiRecent.innerHTML = "";
+        var recent = getRecent();
+        if (!recent.length) {
+            var hint = document.createElement("span");
+            hint.className = "gb-emoji-hint";
+            hint.textContent = "Os que você usar aparecem aqui.";
+            emojiRecent.appendChild(hint);
+        }
+        for (var i = 0; i < recent.length; i++) {
+            var recentCell = emojiCell(recent[i]);
+            if (recentCell) emojiRecent.appendChild(recentCell);
+        }
+        emojiPinned.innerHTML = "";
+        for (var j = 0; j < pinnedAliases.length; j++) {
+            var pinnedCell = emojiCell(pinnedAliases[j]);
+            if (pinnedCell) emojiPinned.appendChild(pinnedCell);
+        }
+    }
+
+    function togglePicker(open) {
+        if (!emojiPanel || !emojiBtn) return;
+        var willOpen = typeof open === "boolean" ? open : emojiPanel.hidden;
+        emojiPanel.hidden = !willOpen;
+        emojiBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    }
+
+    if (emojiBtn && emojiPanel && emoticonPattern) {
+        renderPicker();
+        emojiBtn.addEventListener("click", (evt) => {
+            evt.stopPropagation();
+            togglePicker();
+        });
+        document.addEventListener("click", (evt) => {
+            if (
+                !emojiPanel.hidden &&
+                !emojiPanel.contains(evt.target) &&
+                evt.target !== emojiBtn &&
+                !emojiBtn.contains(evt.target)
+            ) {
+                togglePicker(false);
+            }
+        });
+        document.addEventListener("keydown", (evt) => {
+            if (evt.key === "Escape" && !emojiPanel.hidden) {
+                togglePicker(false);
+            }
+        });
+        form.addEventListener("submit", () => togglePicker(false));
+    } else if (emojiBtn) {
+        emojiBtn.hidden = true;
     }
 
     if (closeBtn) {
@@ -210,6 +406,7 @@
     });
 
     dialog.addEventListener("close", () => {
+        togglePicker(false);
         form.reset();
         var errEl = document.getElementById("gb-form-error");
         if (errEl) errEl.textContent = "";
@@ -247,11 +444,13 @@
         var authorEl = el.querySelector(".gb-msg-author");
         var textEl = el.querySelector(".gb-msg-text");
         if (authorEl && textEl) {
-            addToPool(authorEl.textContent, textEl.textContent);
-            emitToDanmaku(authorEl.textContent, textEl.textContent);
+            var author = authorEl.textContent;
+            var text = restoreAliases(textEl);
+            addToPool(author, text);
+            emitToDanmaku(author, text);
         }
 
-        messages.insertAdjacentHTML("beforeend", el.outerHTML);
+        messages.appendChild(el);
         messages.scrollTop = messages.scrollHeight;
         form.reset();
         errEl = document.getElementById("gb-form-error");
@@ -273,7 +472,7 @@
         initDanmaku();
         startLoop();
 
-        var openBtn = document.querySelector('[commandfor="guestbook-dialog"]');
+        var openBtn = document.querySelector("#guestbook-open");
         if (openBtn) {
             openBtn.addEventListener("click", (evt) => {
                 evt.preventDefault();
