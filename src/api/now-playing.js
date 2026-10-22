@@ -298,22 +298,30 @@ function renderHtml(track) {
         <img class="np-disc" src="assets/images/cd.png" alt="" aria-hidden="true" />
         <img class="np-art" src="${esc(track.albumArt)}"
              alt="Capa do álbum ${esc(track.album)}"
-             width="72" height="72" loading="lazy" />
+             width="88" height="88" loading="lazy" />
         <img class="np-case" src="assets/images/jewel_case.png" alt="" aria-hidden="true" />
       </div>
       <div class="np-meta">
         <p class="np-title">${esc(track.title)}</p>
         <p class="np-artist">${esc(track.artist)}</p>
-        <div class="np-progress-wrap" id="np-progress-wrap">
-          <div role="progressbar" id="np-progress" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
-            <div id="np-progress-bar" style="width: ${pct}%"></div>
-          </div>
-          <div class="np-times">
-            <span id="np-elapsed">${fmtClock(elapsedMs)}</span>
-            <button id="np-sound" type="button" onclick="toggleNpSound()">Ativar som</button>
-            <span id="np-total">${fmtClock(totalMs)}</span>
-          </div>
-        </div>
+        <p class="np-album">${esc(track.album)}</p>
+      </div>
+    </div>
+    <div class="np-progress-wrap" id="np-progress-wrap">
+      <div class="np-progress-row">
+        <span id="np-elapsed">${fmtClock(elapsedMs)}</span>
+        <input type="range" id="np-progress" class="np-progress" min="0" max="100" value="${pct}" aria-label="Progresso da música" disabled />
+        <span id="np-total">${fmtClock(totalMs)}</span>
+      </div>
+      <div class="np-times">
+        <button id="np-mute" type="button" class="np-mute-btn" aria-label="Silenciar" onclick="toggleNpSound()">
+          <svg class="np-icon-volume" viewBox="0 0 1664 1472" aria-hidden="true"><path fill="currentColor" d="M768 192v1088q0 26-19 45t-45 19t-45-19L326 992H64q-26 0-45-19T0 928V544q0-26 19-45t45-19h262l333-333q19-19 45-19t45 19t19 45m384 544q0 76-42.5 141.5T997 971q-10 5-25 5q-26 0-45-18.5T908 912q0-21 12-35.5t29-25t34-23t29-36t12-56.5t-12-56.5t-29-36t-34-23t-29-25t-12-35.5q0-27 19-45.5t45-18.5q15 0 25 5q70 27 112.5 93t42.5 142m256 0q0 153-85 282.5T1098 1207q-13 5-25 5q-27 0-46-19t-19-45q0-39 39-59q56-29 76-44q74-54 115.5-135.5T1280 736t-41.5-173.5T1123 427q-20-15-76-44q-39-20-39-59q0-26 19-45t45-19q13 0 26 5q140 59 225 188.5t85 282.5m256 0q0 230-127 422.5T1199 1442q-13 5-26 5q-26 0-45-19t-19-45q0-36 39-59q7-4 22.5-10.5t22.5-10.5q46-25 82-51q123-91 192-227t69-289t-69-289t-192-227q-36-26-82-51q-7-4-22.5-10.5T1148 148q-39-23-39-59q0-26 19-45t45-19q13 0 26 5q211 91 338 283.5T1664 736"/></svg>
+          <svg class="np-icon-muted" viewBox="0 0 1664 1472" aria-hidden="true" hidden>
+            <path fill="currentColor" d="M768 192v1088q0 26-19 45t-45 19t-45-19L326 992H64q-26 0-45-19T0 928V544q0-26 19-45t45-19h262l333-333q19-19 45-19t45 19t19 45"/>
+            <path fill="none" stroke="currentColor" stroke-width="110" stroke-linecap="round" d="M920 240L1560 1230"/>
+          </svg>
+        </button>
+        <input id="np-volume" class="np-volume" type="range" min="0" max="100" value="70" aria-label="Volume" step="1" />
       </div>
     </div>`;
 }

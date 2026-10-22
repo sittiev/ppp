@@ -23,10 +23,11 @@
 
     function renderBar() {
         var pct = duration > 0 ? (elapsed / duration) * 100 : 0;
-        var bar = document.getElementById("np-progress-bar");
-        if (bar) bar.style.width = `${pct}%`;
         var outer = document.getElementById("np-progress");
-        if (outer) outer.setAttribute("aria-valuenow", String(Math.round(pct)));
+        if (outer) {
+            outer.value = String(Math.round(pct));
+            outer.setAttribute("aria-valuenow", String(Math.round(pct)));
+        }
     }
 
     function startProgress(dur, initialElapsed) {
@@ -75,13 +76,6 @@
         if (ytWrap) ytWrap.hidden = true;
         pendingYoutubeId = "";
         clearInterval(progressTimer);
-    }
-
-    function updateSoundButton(hasSource) {
-        var btn = document.getElementById("np-sound");
-        if (!btn) return;
-        btn.hidden = !hasSource;
-        btn.textContent = muted ? "Ativar som" : "Silenciar";
     }
 
     function isSameTrackResponse(html) {
@@ -136,16 +130,19 @@
             clearInterval(progressTimer);
             elapsed = PREVIEW_LIMIT_MS;
             duration = dur;
-            var stuckBar = document.getElementById("np-progress-bar");
-            if (stuckBar) stuckBar.style.width = "100%";
             var outer = document.getElementById("np-progress");
-            if (outer) outer.setAttribute("aria-valuenow", "100");
+            if (outer) {
+                outer.value = "100";
+                outer.setAttribute("aria-valuenow", "100");
+            }
             setText("np-elapsed", fmt(PREVIEW_LIMIT_MS));
             setText("np-total", fmt(dur));
             return;
         }
         if (!audio) return;
         audio.muted = muted;
+        var npVolume = document.getElementById("np-volume");
+        if (npVolume) audio.volume = Number(npVolume.value) / 100;
         audio.src = preview;
         try {
             audio.currentTime = elapsedMs / 1000;
@@ -163,7 +160,7 @@
             lastPreview = "";
             lastVideoId = "";
             stopMedia();
-            updateSoundButton(false);
+            updateNpMuteButton();
             return;
         }
 
@@ -175,20 +172,20 @@
         if (progressWrap) progressWrap.hidden = false;
 
         if (preview && elapsedMs < PREVIEW_LIMIT_MS) {
-            updateSoundButton(true);
+            updateNpMuteButton();
             if (preview !== lastPreview)
                 playPreview(preview, dur, elapsedMs, videoId);
             return;
         }
 
         if (videoId) {
-            updateSoundButton(true);
+            updateNpMuteButton();
             if (videoId !== lastVideoId) playYoutube(videoId, dur, elapsedMs);
             return;
         }
 
         if (preview) {
-            updateSoundButton(true);
+            updateNpMuteButton();
             if (preview !== lastPreview)
                 playPreview(preview, dur, elapsedMs, "");
             return;
@@ -198,7 +195,19 @@
         lastVideoId = "";
         stopMedia();
         if (progressWrap) progressWrap.hidden = true;
-        updateSoundButton(false);
+        updateNpMuteButton();
+    }
+
+    function updateNpMuteButton() {
+        var btn = document.getElementById("np-mute");
+        if (!btn) return;
+        var onIcon = btn.querySelector(".np-icon-volume");
+        var offIcon = btn.querySelector(".np-icon-muted");
+        if (onIcon) onIcon.hidden = muted;
+        if (offIcon) offIcon.hidden = !muted;
+        btn.setAttribute("aria-label", muted ? "Ativar som" : "Silenciar");
+        btn.setAttribute("aria-pressed", String(muted));
+        btn.classList.toggle("is-active", !muted);
     }
 
     function toggleSound() {
@@ -209,7 +218,7 @@
         if (yt?.src && lastVideoId) {
             yt.src = youtubeEmbedUrl(lastVideoId, elapsed / 1000, muted);
         }
-        updateSoundButton(true);
+        updateNpMuteButton();
     }
 
     function updateClock() {
@@ -233,6 +242,18 @@
         document.getElementById("clock").textContent =
             `${location + date} · ${time}`;
     }
+
+    document.addEventListener("input", (event) => {
+        if (event.target?.id !== "np-volume") return;
+        var audio = document.getElementById("np-audio");
+        if (!audio) return;
+        audio.volume = Number(event.target.value) / 100;
+        if (audio.muted && Number(event.target.value) > 0) {
+            muted = false;
+            audio.muted = false;
+            updateNpMuteButton();
+        }
+    });
 
     window.updatePlayer = updatePlayer;
     window.toggleNpSound = toggleSound;
