@@ -485,9 +485,32 @@
     var gamesGroupCount = document.getElementById("games-group-count");
     var gamesOrganize = document.getElementById("games-organize");
     var gamesMenu = document.getElementById("games-menu");
-    var gamesViewToggle = document.getElementById("games-view-toggle");
     var gamesRefresh = document.querySelector(".w7-refresh");
     var gamesSelected = null;
+
+    var gamesInspect = document.getElementById("games-inspect");
+    var giScene = document.getElementById("gi-scene");
+    var giCase = document.getElementById("gi-case");
+    var giLidFace = document.getElementById("gi-lid-face");
+    var giLidInner = document.getElementById("gi-lid-inner");
+    var giDiscImg = document.getElementById("gi-disc-img");
+    var giSpineTitle = document.getElementById("gi-spine-title");
+    var giBackTitle = document.getElementById("gi-back-title");
+    var giTitle = document.getElementById("gi-title");
+    var giOrigin = document.getElementById("gi-origin");
+    var giOpenBtn = document.getElementById("gi-open");
+    var giPlayBtn = document.getElementById("gi-play");
+    var giBackBtn = document.getElementById("gi-back");
+    var GI_ANGLES = [0, 90, 180];
+    var GI_DRAG_LIMIT = 26;
+    var GI_DRAG_SCALE = 0.75;
+    var giRow = null;
+    var giAngle = 0;
+    var giDragging = false;
+    var giMoved = false;
+    var giDragStartX = 0;
+    var giDragStartAngle = 0;
+    var giAutoOpenTimer = 0;
 
     function gameRows() {
         return Array.from(gamesList.querySelectorAll(".game-row"));
@@ -512,11 +535,8 @@
 
     function openGame(row) {
         if (!row) return;
-        promptUac(
-            row.querySelector("b").textContent.trim(),
-            row.dataset.url,
-            row,
-        );
+        var label = row.querySelector("b");
+        promptUac(label ? label.textContent.trim() : "", row.dataset.url, row);
     }
 
     function closeGamesMenu() {
@@ -525,17 +545,63 @@
         gamesOrganize?.setAttribute("aria-expanded", "false");
     }
 
-    function setGamesView(view) {
-        gamesDialog.dataset.view = view;
-        gamesViewToggle?.setAttribute(
-            "aria-label",
-            view === "tiles" ? "Mudar para detalhes" : "Mudar para blocos",
-        );
-        try {
-            localStorage.setItem("games-view", view);
-        } catch {
-            return;
-        }
+    function applyCaseTurn(angle) {
+        giAngle = angle;
+        if (giCase) giCase.style.transform = `rotateY(${angle}deg)`;
+    }
+
+    function setLidOpen(open) {
+        if (!giCase) return;
+        giCase.classList.toggle("is-open", open);
+        if (!giOpenBtn) return;
+        giOpenBtn.setAttribute("aria-pressed", String(open));
+        giOpenBtn.textContent = open ? "Fechar caixa" : "Abrir caixa";
+    }
+
+    function snapCaseTurn() {
+        var best = GI_ANGLES[0];
+        GI_ANGLES.forEach((angle) => {
+            if (Math.abs(angle - giAngle) < Math.abs(best - giAngle)) {
+                best = angle;
+            }
+        });
+        applyCaseTurn(best);
+        if (best !== 0) setLidOpen(false);
+    }
+
+    function closeInspect() {
+        if (!gamesInspect?.open) return;
+        window.clearTimeout(giAutoOpenTimer);
+        gamesInspect.close();
+        giRow = null;
+        setLidOpen(false);
+        applyCaseTurn(0);
+        gamesSelected?.focus();
+    }
+
+    function openInspect(row) {
+        if (!row || !gamesInspect) return;
+        var cover = row.querySelector(".game-cover img");
+        var label = row.querySelector("b");
+        var origin = row.querySelector(".game-row-text > span");
+        var title = label ? label.textContent.trim() : "";
+        var src = cover ? cover.getAttribute("src") : "";
+        if (giLidFace) giLidFace.src = src;
+        if (giLidInner) giLidInner.src = src;
+        if (giDiscImg) giDiscImg.src = src;
+        if (giSpineTitle) giSpineTitle.textContent = title;
+        if (giBackTitle) giBackTitle.textContent = title;
+        if (giTitle) giTitle.textContent = title;
+        if (giOrigin) giOrigin.textContent = origin?.textContent.trim() || "";
+        giRow = row;
+        setLidOpen(false);
+        applyCaseTurn(0);
+        if (!gamesInspect.open) gamesInspect.showModal();
+        window.clearTimeout(giAutoOpenTimer);
+        giAutoOpenTimer = window.setTimeout(() => {
+            if (giRow === row) setLidOpen(true);
+        }, 460);
+        giPlayBtn?.focus();
     }
 
     if (gamesDialog && gamesList) {
@@ -545,6 +611,10 @@
             );
         gamesDialog.addEventListener("cancel", (event) => {
             event.preventDefault();
+            if (gamesInspect?.open) {
+                closeInspect();
+                return;
+            }
             animatedClose(gamesDialog);
         });
         gamesDialog.addEventListener("close", () => {
@@ -553,9 +623,22 @@
                 row.hidden = false;
             });
             closeGamesMenu();
+            closeInspect();
             selectGame(null);
             updateGamesCount();
         });
+        if (gamesInspect) {
+            gamesInspect.addEventListener("cancel", (event) => {
+                event.preventDefault();
+                closeInspect();
+            });
+            gamesInspect.addEventListener("close", () => {
+                window.clearTimeout(giAutoOpenTimer);
+                giRow = null;
+                setLidOpen(false);
+                applyCaseTurn(0);
+            });
+        }
         gamesList.addEventListener("click", (event) => {
             var row = event.target.closest(".game-row");
             if (row) selectGame(row);
@@ -564,15 +647,51 @@
             var row = event.target.closest(".game-row");
             if (!row) return;
             selectGame(row);
-            openGame(row);
+            openInspect(row);
         });
         gamesList.addEventListener("keydown", (event) => {
-            if (event.key !== "Enter") return;
             var row = event.target.closest(".game-row");
             if (!row) return;
+            if (event.key === "Enter") {
+                event.preventDefault();
+                selectGame(row);
+                openInspect(row);
+                return;
+            }
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
             event.preventDefault();
-            selectGame(row);
-            openGame(row);
+            var rows = visibleGameRows();
+            var step = event.key === "ArrowRight" ? 1 : -1;
+            var next = rows[rows.indexOf(row) + step];
+            if (!next) return;
+            selectGame(next);
+            next.focus();
+            next.scrollIntoView({
+                behavior: "smooth",
+                inline: "center",
+                block: "nearest",
+            });
+        });
+        gamesList.addEventListener("pointermove", (event) => {
+            var cover = event.target.closest(".game-cover");
+            if (!cover) return;
+            var rect = cover.getBoundingClientRect();
+            if (!rect.width) return;
+            var ratio = (event.clientX - rect.left) / rect.width;
+            cover.style.setProperty(
+                "--tilt",
+                `${((0.5 - ratio) * 18).toFixed(1)}deg`,
+            );
+        });
+        gamesList.addEventListener("pointerleave", () => {
+            gameRows().forEach((row) => {
+                row.querySelector(".game-cover")?.style.removeProperty(
+                    "--tilt",
+                );
+            });
+        });
+        gameRows().forEach((row, index) => {
+            row.style.setProperty("--i", String(index));
         });
         if (gamesSearch)
             gamesSearch.addEventListener("input", () => {
@@ -604,9 +723,7 @@
             });
         if (gamesMenu)
             gamesMenu.addEventListener("click", (event) => {
-                var button = event.target.closest("[data-games-view]");
-                if (!button) return;
-                setGamesView(button.dataset.gamesView);
+                if (!event.target.closest("button")) return;
                 closeGamesMenu();
             });
         document.addEventListener("click", (event) => {
@@ -614,19 +731,75 @@
             if (gamesOrganize?.contains(event.target)) return;
             closeGamesMenu();
         });
-        if (gamesViewToggle)
-            gamesViewToggle.addEventListener("click", () => {
-                setGamesView(
-                    gamesDialog.dataset.view === "tiles" ? "details" : "tiles",
+
+        if (giScene) {
+            giScene.addEventListener("pointerdown", (event) => {
+                giDragging = true;
+                giMoved = false;
+                giDragStartX = event.clientX;
+                giDragStartAngle = giAngle;
+                giCase?.classList.add("is-dragging");
+                giScene.setPointerCapture(event.pointerId);
+            });
+            giScene.addEventListener("pointermove", (event) => {
+                if (!giDragging) return;
+                var delta = event.clientX - giDragStartX;
+                if (Math.abs(delta) > 4) giMoved = true;
+                var angle = giDragStartAngle + delta * GI_DRAG_SCALE;
+                applyCaseTurn(
+                    Math.max(
+                        -GI_DRAG_LIMIT,
+                        Math.min(180 + GI_DRAG_LIMIT, angle),
+                    ),
                 );
             });
-        try {
-            var savedView = localStorage.getItem("games-view");
-            if (savedView === "tiles" || savedView === "details")
-                setGamesView(savedView);
-        } catch {
-            setGamesView("tiles");
+            var endDrag = (event) => {
+                if (!giDragging) return;
+                giDragging = false;
+                giCase?.classList.remove("is-dragging");
+                if (giScene.hasPointerCapture(event.pointerId)) {
+                    giScene.releasePointerCapture(event.pointerId);
+                }
+                if (!giMoved) {
+                    setLidOpen(!giCase?.classList.contains("is-open"));
+                    return;
+                }
+                snapCaseTurn();
+            };
+            giScene.addEventListener("pointerup", endDrag);
+            giScene.addEventListener("pointercancel", endDrag);
         }
+
+        if (giOpenBtn)
+            giOpenBtn.addEventListener("click", () => {
+                setLidOpen(!giCase?.classList.contains("is-open"));
+            });
+        if (giBackBtn) giBackBtn.addEventListener("click", closeInspect);
+        if (giPlayBtn)
+            giPlayBtn.addEventListener("click", () => {
+                var row = giRow;
+                closeInspect();
+                openGame(row);
+            });
+
+        document.addEventListener("keydown", (event) => {
+            if (!gamesInspect?.open) return;
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            var step = event.key === "ArrowRight" ? 1 : -1;
+            var next = null;
+            GI_ANGLES.forEach((angle) => {
+                if (step > 0 && angle > giAngle + 1 && next === null)
+                    next = angle;
+                if (step < 0 && angle < giAngle - 1) next = angle;
+            });
+            if (next === null)
+                next =
+                    step > 0 ? GI_ANGLES[0] : GI_ANGLES[GI_ANGLES.length - 1];
+            applyCaseTurn(next);
+            if (next !== 0) setLidOpen(false);
+        });
+
         selectGame(null);
         updateGamesCount();
     }
