@@ -207,7 +207,7 @@ async function upsertPlaybackStart(trackKey) {
     }
 }
 
-async function getNowPlaying() {
+async function getLastFmNowPlaying() {
     if (!config.lastfmUser || !config.lastfmKey) return null;
     if (cache.track && Date.now() - cache.fetchedAt < CACHE_TTL_MS)
         return withElapsed(cache.track);
@@ -324,6 +324,34 @@ function renderHtml(track) {
         <input id="np-volume" class="np-volume" type="range" min="0" max="100" value="70" aria-label="Volume" step="1" />
       </div>
     </div>`;
+}
+
+const DEFAULT_TRACK = {
+    isPlaying: true,
+    key: "default|HIKf0Sj3HD0",
+    title: 'nettspend + wane type beat - "lovebass"',
+    artist: "kenzee",
+    album: "YouTube",
+    albumArt: "assets/images/lovebass.jpg",
+    trackUrl: "https://www.youtube.com/watch?v=HIKf0Sj3HD0",
+    duration: 0,
+    preview: "",
+    videoId: "HIKf0Sj3HD0",
+    elapsedMs: 0,
+};
+
+let defaultDurationMs = -1;
+
+async function getDefaultTrack() {
+    if (defaultDurationMs < 0)
+        defaultDurationMs = await fetchYoutubeDuration(DEFAULT_TRACK.videoId);
+    return { ...DEFAULT_TRACK, duration: defaultDurationMs };
+}
+
+async function getNowPlaying() {
+    const track = await getLastFmNowPlaying();
+    if (track?.isPlaying) return track;
+    return getDefaultTrack();
 }
 
 export { getNowPlaying, renderHtml };
