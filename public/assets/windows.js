@@ -12,6 +12,7 @@
 
     function pinToPixels(dialog) {
         var rect = dialog.getBoundingClientRect();
+        if (dialog.tagName === "MAIN") dialog.classList.add("is-pinned");
         dialog.style.left = `${rect.left}px`;
         dialog.style.top = `${rect.top}px`;
         dialog.style.margin = "0";
@@ -31,8 +32,11 @@
 
     function startDrag(event) {
         if (event.button !== 0) return;
-        var dialog = event.currentTarget.closest("dialog.window");
+        var dialog = event.currentTarget.closest(
+            "dialog.window, main.card-window",
+        );
         if (!dialog) return;
+        if (dialog.classList.contains("is-maximized")) return;
         if (event.target.closest(".title-bar-controls")) return;
 
         pinToPixels(dialog);
@@ -91,7 +95,92 @@
 
     window.openWindow = openWindow;
 
+    function bindMainWindow() {
+        var win = document.querySelector("main.card-window");
+        if (!win) return;
+        var dock = document.getElementById("aero-dock");
+        var dockItem = document.getElementById("dock-profile");
+        var titleBar = win.querySelector(".title-bar");
+        var controls = win.querySelector(".title-bar-controls");
+        var maximizeButton = controls?.querySelector(".is-maximize");
+        var minimizeButton = controls?.querySelector(".is-minimize");
+        var closeButton = controls?.querySelector(".is-close");
+        var savedGeometry = null;
+        var reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+
+        function afterAnimation(element, done) {
+            if (reducedMotion.matches) {
+                done();
+                return;
+            }
+            element.addEventListener(
+                "animationend",
+                (event) => {
+                    if (event.target === element) done();
+                },
+                { once: true },
+            );
+        }
+
+        function hideToDock(keepInDock) {
+            win.classList.add("is-minimizing");
+            afterAnimation(win, () => {
+                win.classList.remove("is-minimizing");
+                win.hidden = true;
+                if (dock) dock.hidden = !keepInDock;
+            });
+        }
+
+        function restoreWindow() {
+            if (!win.hidden) {
+                bringToFront(win);
+                return;
+            }
+            win.hidden = false;
+            win.classList.remove("is-maximized");
+            win.classList.add("is-restoring");
+            setTimeout(() => win.classList.remove("is-restoring"), 220);
+            if (dock) dock.hidden = true;
+            bringToFront(win);
+        }
+
+        function toggleMaximize() {
+            if (win.classList.contains("is-maximized")) {
+                win.classList.remove("is-maximized");
+                if (savedGeometry?.pinned) {
+                    win.classList.add("is-pinned");
+                    win.style.left = savedGeometry.left;
+                    win.style.top = savedGeometry.top;
+                }
+                savedGeometry = null;
+                return;
+            }
+            savedGeometry = {
+                left: win.style.left,
+                top: win.style.top,
+                pinned: win.classList.contains("is-pinned"),
+            };
+            win.style.left = "";
+            win.style.top = "";
+            win.classList.add("is-maximized");
+            bringToFront(win);
+        }
+
+        if (titleBar) titleBar.addEventListener("pointerdown", startDrag);
+        if (minimizeButton)
+            minimizeButton.addEventListener("click", () => hideToDock(true));
+        if (maximizeButton)
+            maximizeButton.addEventListener("click", toggleMaximize);
+        if (closeButton)
+            closeButton.addEventListener("click", () => hideToDock(false));
+        if (dockItem) dockItem.addEventListener("click", restoreWindow);
+        window.showMainWindow = restoreWindow;
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+        bindMainWindow();
         var gamesOpen = document.getElementById("games-open");
         var gamesDialog = document.getElementById("games-dialog");
         if (gamesOpen && gamesDialog) {
