@@ -1,1043 +1,1001 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1, viewport-fit=cover"
-        >
-        <title>C:/</title>
-        <meta name="description" content="rafael">
-        <meta name="color-scheme" content="light">
-        <meta name="theme-color" content="#9a9a9a">
-        <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
-        <meta name="app-version" content="__V__">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport"
+		      content="width=device-width, initial-scale=1, viewport-fit=cover"
+		>
+		<title>C:/</title>
+		<meta name="description" content="rafael">
+		<meta name="color-scheme" content="light">
+		<meta name="theme-color" content="#9a9a9a">
+		<link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+		<meta name="app-version" content="__V__">
 
-        <link rel="preconnect" href="https://unpkg.com" crossorigin>
-        <link rel="preconnect" href="https://colorjs.io" crossorigin>
-        <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin>
-        <link rel="stylesheet" href="https://unpkg.com/7.css">
-        <link rel="stylesheet" href="styles.css?v=__V__">
-        <script src="https://unpkg.com/htmx.org@2.0.4"></script>
-        <script
-            src="https://colorjs.io/dist/color.global.js"
-            defer
-        ></script>
-    </head>
-    <body>
-        <main
-            id="conteudo"
-            class="window active card-window"
-            aria-label="Cartão de perfil de Rafael"
-        >
-            <div class="title-bar">
-                <div class="title-bar-text">Rafael</div>
-                <div class="title-bar-controls" aria-hidden="true">
-                    <button
-                        class="is-help"
-                        aria-label="Help"
-                        tabindex="-1"
-                        onclick="window.open('https://github.com/sittiev/ppp', '_blank')"
-                    ></button>
-                    <button
-                        class="is-minimize"
-                        aria-label="Minimizar"
-                        tabindex="-1"
-                    ></button>
-                    <button
-                        class="is-maximize"
-                        aria-label="Maximizar"
-                        tabindex="-1"
-                    ></button>
-                    <button
-                        class="is-close"
-                        aria-label="Fechar"
-                        tabindex="-1"
-                    ></button>
-                </div>
-            </div>
+		<link rel="preconnect" href="https://unpkg.com" crossorigin>
+		<link rel="preconnect" href="https://colorjs.io" crossorigin>
+		<link rel="preconnect" href="https://cdn.discordapp.com" crossorigin>
+		<link rel="stylesheet" href="https://unpkg.com/7.css">
+		<link rel="stylesheet" href="styles.css?v=__V__">
+		<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+		<script src="https://colorjs.io/dist/color.global.js"
+		        defer
+		></script>
+	</head>
+	<body>
+		<main id="conteudo"
+		      class="window active card-window"
+		      aria-label="Cartão de perfil de Rafael"
+		>
+			<div class="title-bar">
+				<div class="title-bar-text">Rafael</div>
+				<div class="title-bar-controls" aria-hidden="true">
+					<button class="is-help"
+					        aria-label="Help"
+					        tabindex="-1"
+					        onclick="window.open('https://github.com/sittiev/ppp', '_blank')"
+					></button>
+					<button class="is-minimize"
+					        aria-label="Minimizar"
+					        tabindex="-1"
+					></button>
+					<button class="is-maximize"
+					        aria-label="Maximizar"
+					        tabindex="-1"
+					></button>
+					<button class="is-close"
+					        aria-label="Fechar"
+					        tabindex="-1"
+					></button>
+				</div>
+			</div>
 
-            <div class="window-body has-space">
-                <fieldset class="avatar-box">
-                    <legend>Avatar</legend>
-                    <div class="avatar-wrap">
-                        <div class="avatar-frame">
-                            <img
-                                id="discord-avatar"
-                                alt="Avatar"
-                                loading="lazy"
-                                decoding="async"
-                            >
-                            <img
-                                class="avatar-overlay"
-                                src="assets/images/frame.webp"
-                                alt=""
-                                aria-hidden="true"
-                            >
-                        </div>
-                        <p
-                            class="visitors is-top is-right"
-                            id="visitors"
-                            role="tooltip"
-                            hx-get="/api/visitors"
-                            hx-trigger="load, every 10s"
-                            hx-swap="innerHTML"
-                        >
-                            visitantes…
-                        </p>
-                    </div>
-                </fieldset>
+			<div class="window-body has-space">
+				<fieldset class="avatar-box">
+					<legend>Avatar</legend>
+					<div class="avatar-wrap">
+						<div class="avatar-frame">
+							<img id="discord-avatar"
+							     alt="Avatar"
+							     loading="lazy"
+							     decoding="async"
+							>
+							<img class="avatar-overlay"
+							     src="assets/images/frame.webp"
+							     alt=""
+							     aria-hidden="true"
+							>
+						</div>
+						<p class="visitors is-top is-right"
+						   id="visitors"
+						   role="tooltip"
+						   hx-get="/api/visitors"
+						   hx-trigger="load, every 10s"
+						   hx-swap="innerHTML"
+						>
+							visitantes…
+						</p>
+					</div>
+				</fieldset>
 
-                <nav aria-label="Redes e projetos">
-                    <ul class="link-list">
-                        <li>
-                            <a
-                                role="button"
-                                href="https://instagram.com/sxraphael"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Instagram
-                                <span class="visually-hidden"
-                                    >(abre em nova aba)</span
-                                >
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                role="button"
-                                href="https://github.com/sittiev"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                GitHub
-                                <span class="visually-hidden"
-                                    >(abre em nova aba)</span
-                                >
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+				<nav aria-label="Redes e projetos">
+					<ul class="link-list">
+						<li>
+							<a role="button"
+							   href="https://instagram.com/sxraphael"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							>
+								Instagram
+								<span class="visually-hidden">(abre em nova aba)</span>
+							</a>
+						</li>
+						<li>
+							<a role="button"
+							   href="https://github.com/sittiev"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							>
+								GitHub
+								<span class="visually-hidden">(abre em nova aba)</span>
+							</a>
+						</li>
+					</ul>
+				</nav>
 
-                <fieldset class="now-playing-box">
-                    <legend>Tocando agora</legend>
-                    <div
-                        class="np-body"
-                        id="np-body"
-                        aria-live="polite"
-                        hx-get="/api/now-playing"
-                        hx-trigger="load, every 5s"
-                        hx-swap="innerHTML"
-                        hx-on:htmx:after-swap="updatePlayer(event)"
-                    >
-                        <p class="np-empty">carregando…</p>
-                    </div>
-                    <div id="np-yt-wrap" hidden>
-                        <iframe
-                            id="np-yt"
-                            title="YouTube player"
-                            width="1"
-                            height="1"
-                            allow="autoplay"
-                        ></iframe>
-                    </div>
-                    <audio id="np-audio" preload="auto" hidden></audio>
-                </fieldset>
+				<fieldset class="now-playing-box">
+					<legend>Tocando agora</legend>
+					<div class="np-body"
+					     id="np-body"
+					     aria-live="polite"
+					     hx-get="/api/now-playing"
+					     hx-trigger="load, every 5s"
+					     hx-swap="innerHTML"
+					     hx-on:htmx:after-swap="updatePlayer(event)"
+					>
+						<p class="np-empty">carregando…</p>
+					</div>
+					<div id="np-yt-wrap" hidden>
+						<iframe id="np-yt"
+						        title="YouTube player"
+						        width="1"
+						        height="1"
+						        allow="autoplay"
+						></iframe>
+					</div>
+					<audio id="np-audio" preload="auto" hidden></audio>
+				</fieldset>
 
-                <fieldset class="apps-box">
-                    <legend>Programas</legend>
-                    <div class="desktop-apps">
-                        <button class="desktop-app" id="guestbook-open">
-                            <img src="/assets/images/apps/guestbook.png" alt="" width="48" height="48" draggable="false">
-                            <span>Guestbook</span>
-                        </button>
-                        <button class="desktop-app" id="stream-open">
-                            <img src="/assets/images/apps/preferences-system-windows.png?v=__V__" alt="" width="48" height="48" draggable="false">
-                            <span>Tela</span>
-                        </button>
-                        <button class="desktop-app" id="games-open">
-                            <img src="/assets/images/apps/games.png?v=__V__" alt="" width="48" height="48" draggable="false">
-                            <span>Jogos</span>
-                        </button>
-                    </div>
-                </fieldset>
+				<fieldset class="apps-box">
+					<legend>Atalhos</legend>
+					<div class="desktop-apps">
+						<button class="desktop-app" id="guestbook-open">
+							<img src="/assets/images/apps/guestbook.png" alt="" width="48" height="48" draggable="false">
+							<span>Guestbook</span>
+						</button>
+						<button class="desktop-app" id="games-open">
+							<img src="/assets/images/apps/games.png?v=__V__" alt="" width="48" height="48" draggable="false">
+							<span>Jogos</span>
+						</button>
+					</div>
+				</fieldset>
+			</div>
 
+			<div class="status-bar">
+				<p class="status-bar-field" id="clock"></p>
+			</div>
+		</main>
 
-            </div>
+		<div class="aero-dock" id="aero-dock" hidden>
+			<button type="button"
+			        class="dock-item"
+			        id="dock-profile"
+			        aria-label="Restaurar janela do Rafael"
+			>
+				<img src="assets/images/apps/preferences-system-windows.png"
+				     alt=""
+				     aria-hidden="true"
+				     width="24"
+				     height="24"
+				>
+				<span class="dock-label">Rafael</span>
+			</button>
+		</div>
 
-            <div class="status-bar">
-                <p class="status-bar-field" id="clock"></p>
-                <a
-                    class="status-bar-field"
-                    id="bc-open"
-                    href="/broadcast"
-                    target="_blank"
-                    rel="noopener"
-                    hidden
-                >transmitir</a>
-            </div>
-        </main>
+		<div class="w7-menu" id="desktop-menu" hidden>
+			<button type="button" id="desktop-show-window">Mostrar janela</button>
+			<button type="button" id="desktop-personalize">Personalizar</button>
+		</div>
 
-        <dialog
-            id="update-dialog"
-            class="window active"
-            aria-labelledby="update-dialog-title"
-        >
-            <div class="title-bar">
-                <div class="title-bar-text" id="update-dialog-title">Windows Update</div>
-            </div>
-            <div class="window-body update-body">
-                <div class="update-banner">
-                    <img
-                        class="update-emblem"
-                        src="assets/images/emblem-important.png?v=__V__"
-                        alt=""
-                        aria-hidden="true"
-                        width="32"
-                        height="32"
-                    >
-                    <p class="update-headline">
-                        Recarregue a página para concluir a instalação das
-                        atualizações importantes
-                    </p>
-                </div>
-                <p class="update-text">
-                    A página será recarregada automaticamente em
-                    <span id="update-countdown">12</span>&nbsp;s.
-                </p>
-            </div>
-            <footer class="update-actions">
-                <button id="update-reload" class="default">
-                    Recarregar agora
-                </button>
-            </footer>
-        </dialog>
+		<dialog id="update-dialog"
+		        class="window active"
+		        aria-labelledby="update-dialog-title"
+		>
+			<div class="title-bar">
+				<div class="title-bar-text" id="update-dialog-title">Windows Update</div>
+			</div>
+			<div class="window-body update-body">
+				<div class="update-banner">
+					<img class="update-emblem"
+					     src="assets/images/emblem-important.png?v=__V__"
+					     alt=""
+					     aria-hidden="true"
+					     width="32"
+					     height="32"
+					>
+					<p class="update-headline">
+						Recarregue a página para concluir a instalação das
+						atualizações importantes
+					</p>
+				</div>
+				<p class="update-text">
+					A página será recarregada automaticamente em
+					<span id="update-countdown">12</span>&nbsp;s.
+				</p>
+			</div>
+			<footer class="update-actions">
+				<button id="update-reload" class="default">
+					Recarregar agora
+				</button>
+			</footer>
+		</dialog>
 
-        <dialog
-            id="uac-dialog"
-            class="window active"
-            aria-labelledby="uac-dialog-title"
-        >
-            <div class="title-bar">
-                <div class="title-bar-text" id="uac-dialog-title">
-                    <img
-                        src="assets/images/uac-shield.png?v=__V__"
-                        alt=""
-                        aria-hidden="true"
-                        width="14"
-                        height="14"
-                    >Controle de Conta de Usuário
-                </div>
-                <div class="title-bar-controls">
-                    <button
-                        class="is-close"
-                        aria-label="Fechar"
-                        id="uac-close"
-                    ></button>
-                </div>
-            </div>
-            <div class="window-body uac-body">
-                <div class="uac-banner">
-                    <img
-                        class="uac-shield"
-                        src="assets/images/emblem-important.png?v=__V__"
-                        alt=""
-                        aria-hidden="true"
-                        width="44"
-                        height="44"
-                    >
-                    <p class="uac-headline">
-                        Deseja permitir que o programa a seguir, de um
-                        fornecedor desconhecido, abra um site externo?
-                    </p>
-                </div>
-                <dl class="uac-facts">
-                    <div>
-                        <dt>Nome do programa:</dt>
-                        <dd id="uac-name">…</dd>
-                    </div>
-                    <div>
-                        <dt>Fornecedor:</dt>
-                        <dd class="is-unknown">Desconhecido</dd>
-                    </div>
-                    <div>
-                        <dt>Origem:</dt>
-                        <dd id="uac-origin">…</dd>
-                    </div>
-                </dl>
-                <div class="uac-details" id="uac-details" hidden>
-                    <p>
-                        Endereço: <code id="uac-url">…</code>
-                    </p>
-                    <p>
-                        É seguro continuar. Se nada abrir, segure Ctrl e
-                        clique de novo no programa, ou digite o endereço no
-                        navegador.
-                    </p>
-                </div>
-                <p class="uac-mobile-warning">
-                    Alguns programas não têm suporte a celular e podem não
-                    funcionar bem se o navegador estiver sem WebGPU.
-                    Recomendado: Chrome, Edge ou Brave, com WebGPU ligado em
-                    <code>chrome://flags</code>.
-                </p>
-            </div>
-            <footer class="uac-foot">
-                <div class="uac-actions">
-                    <button id="uac-toggle" aria-expanded="false">
-                        <span class="uac-arrow" aria-hidden="true"></span>
-                        <span class="uac-toggle-label">Mostrar detalhes</span>
-                    </button>
-                    <span class="uac-choice">
-                        <button id="uac-yes">Sim</button>
-                        <button id="uac-no" class="default">Não</button>
-                    </span>
-                </div>
-                <p class="uac-footnote">
-                    <button id="uac-settings" class="uac-link">
-                        Alterar quando essas notificações aparecem
-                    </button>
-                </p>
-                <p class="uac-note" id="uac-note" hidden>
-                    Elas aparecem sempre que um programa tenta abrir um
-                    site externo. É de propósito.
-                </p>
-            </footer>
-        </dialog>
+		<dialog id="uac-dialog"
+		        class="window active"
+		        aria-labelledby="uac-dialog-title"
+		>
+			<div class="title-bar">
+				<div class="title-bar-text" id="uac-dialog-title">
+					<img src="assets/images/uac-shield.png?v=__V__"
+					     alt=""
+					     aria-hidden="true"
+					     width="14"
+					     height="14"
+					>Controle de Conta de Usuário
+				</div>
+				<div class="title-bar-controls">
+					<button class="is-close"
+					        aria-label="Fechar"
+					        id="uac-close"
+					></button>
+				</div>
+			</div>
+			<div class="window-body uac-body">
+				<div class="uac-banner">
+					<img class="uac-shield"
+					     src="assets/images/emblem-important.png?v=__V__"
+					     alt=""
+					     aria-hidden="true"
+					     width="44"
+					     height="44"
+					>
+					<p class="uac-headline">
+						Deseja permitir que o programa a seguir, de um
+						fornecedor desconhecido, abra um site externo?
+					</p>
+				</div>
+				<dl class="uac-facts">
+					<div>
+						<dt>Nome do programa:</dt>
+						<dd id="uac-name">…</dd>
+					</div>
+					<div>
+						<dt>Fornecedor:</dt>
+						<dd class="is-unknown">Desconhecido</dd>
+					</div>
+					<div>
+						<dt>Origem:</dt>
+						<dd id="uac-origin">…</dd>
+					</div>
+				</dl>
+				<div class="uac-details" id="uac-details" hidden>
+					<p>
+						Endereço: <code id="uac-url">…</code>
+					</p>
+					<p>
+						É seguro continuar. Se nada abrir, segure Ctrl e
+						clique de novo no programa, ou digite o endereço no
+						navegador.
+					</p>
+				</div>
+				<p class="uac-mobile-warning">
+					Alguns programas não têm suporte a celular e podem não
+					funcionar bem se o navegador estiver sem WebGPU.
+					Recomendado: Chrome, Edge ou Brave, com WebGPU ligado em
+					<code>chrome://flags</code>.
+				</p>
+			</div>
+			<footer class="uac-foot">
+				<div class="uac-actions">
+					<button id="uac-toggle" aria-expanded="false">
+						<span class="uac-arrow" aria-hidden="true"></span>
+						<span class="uac-toggle-label">Mostrar detalhes</span>
+					</button>
+					<span class="uac-choice">
+						<button id="uac-yes">Sim</button>
+						<button id="uac-no" class="default">Não</button>
+					</span>
+				</div>
+				<p class="uac-footnote">
+					<button id="uac-settings" class="uac-link">
+						Alterar quando essas notificações aparecem
+					</button>
+				</p>
+				<p class="uac-note" id="uac-note" hidden>
+					Elas aparecem sempre que um programa tenta abrir um
+					site externo. É de propósito.
+				</p>
+			</footer>
+		</dialog>
 
-        <div class="gb-danmaku-overlay" id="gb-danmaku-overlay"></div>
+		<div class="gb-danmaku-overlay" id="gb-danmaku-overlay"></div>
 
-        <dialog
-            id="guestbook-dialog"
-            class="window active"
-            aria-labelledby="guestbook-dialog-title"
-        >
-            <div class="title-bar">
-                <div class="title-bar-text" id="guestbook-dialog-title">GuestBook</div>
-                <div class="title-bar-controls">
-                    <button aria-label="Close" id="gb-dialog-close"></button>
-                </div>
-            </div>
-            <div class="window-body has-space guestbook-body">
-                <div class="gb-messages has-scrollbar" id="gb-messages">
-                    <p class="gb-empty">carregando…</p>
-                </div>
-                <form
-                    id="guestbook-form"
-                    class="gb-form"
-                    hx-post="/api/guestbook"
-                    hx-swap="none"
-                    hx-target="this"
-                    hx-on:htmx:before-request="document.getElementById('gb-submit-btn').disabled = true"
-                    novalidate
-                >
-                    <div class="group">
-                        <label for="gb-author">Nome (opcional)</label>
-                        <input
-                            id="gb-author"
-                            type="text"
-                            name="authorName"
-                            placeholder="Anonimo"
-                            maxlength="30"
-                            autocomplete="off"
-                        >
-                    </div>
-                    <div class="group">
-                        <label for="gb-message">Mensagem</label>
-                        <textarea
-                            id="gb-message"
-                            name="message"
-                            placeholder="Escreva algo legal…"
-                            maxlength="280"
-                            rows="2"
-                            required
-                        ></textarea>
-                    </div>
-                    <div class="gb-form-footer">
-                        <div class="gb-emoji-wrap">
-                            <button
-                                type="button"
-                                id="gb-emoji-btn"
-                                aria-haspopup="true"
-                                aria-expanded="false"
-                                aria-controls="gb-emoji-panel"
-                                title="Emoticons"
-                            >
-                                <img
-                                    src="/assets/images/emoticons/smile.png"
-                                    alt=""
-                                    width="19"
-                                    height="19"
-                                    draggable="false"
-                                >
-                            </button>
-                            <div
-                                class="window active gb-emoji-panel"
-                                id="gb-emoji-panel"
-                                hidden
-                            >
-                                <div class="title-bar">
-                                    <div class="title-bar-text">Emoticons</div>
-                                </div>
-                                <div class="window-body has-scrollbar" id="gb-emoji-scroll">
-                                    <fieldset>
-                                        <legend>Usados agora</legend>
-                                        <div
-                                            class="gb-emoji-grid"
-                                            id="gb-emoji-recent"
-                                        ></div>
-                                    </fieldset>
-                                    <fieldset>
-                                        <legend>Fixos</legend>
-                                        <div
-                                            class="gb-emoji-grid"
-                                            id="gb-emoji-pinned"
-                                        ></div>
-                                    </fieldset>
-                                </div>
-                            </div>
-                        </div>
-                        <span class="gb-error" id="gb-form-error"></span>
-                        <button type="submit" id="gb-submit-btn" class="default">Enviar</button>
-                    </div>
-                </form>
-            </div>
-        </dialog>
+		<dialog id="guestbook-dialog"
+		        class="window active"
+		        aria-labelledby="guestbook-dialog-title"
+		>
+			<div class="title-bar">
+				<div class="title-bar-text" id="guestbook-dialog-title">GuestBook</div>
+				<div class="title-bar-controls">
+					<button aria-label="Close" id="gb-dialog-close"></button>
+				</div>
+			</div>
+			<div class="window-body has-space guestbook-body">
+				<div class="gb-messages has-scrollbar" id="gb-messages">
+					<p class="gb-empty">carregando…</p>
+				</div>
+				<form id="guestbook-form"
+				      class="gb-form"
+				      hx-post="/api/guestbook"
+				      hx-swap="none"
+				      hx-target="this"
+				      hx-on:htmx:before-request="document.getElementById('gb-submit-btn').disabled = true"
+				      novalidate
+				>
+					<div class="group">
+						<label for="gb-author">Nome (opcional)</label>
+						<input id="gb-author"
+						       type="text"
+						       name="authorName"
+						       placeholder="Anonimo"
+						       maxlength="30"
+						       autocomplete="off"
+						>
+					</div>
+					<div class="group">
+						<label for="gb-message">Mensagem</label>
+						<textarea id="gb-message"
+						          name="message"
+						          placeholder="Escreva algo legal…"
+						          maxlength="280"
+						          rows="2"
+						          required
+						></textarea>
+					</div>
+					<div class="gb-form-footer">
+						<div class="gb-emoji-wrap">
+							<button type="button"
+							        id="gb-emoji-btn"
+							        aria-haspopup="true"
+							        aria-expanded="false"
+							        aria-controls="gb-emoji-panel"
+							        title="Emoticons"
+							>
+								<img src="/assets/images/emoticons/smile.png"
+								     alt=""
+								     width="19"
+								     height="19"
+								     draggable="false"
+								>
+							</button>
+							<div class="window active gb-emoji-panel"
+							     id="gb-emoji-panel"
+							     hidden
+							>
+								<div class="title-bar">
+									<div class="title-bar-text">Emoticons</div>
+								</div>
+								<div class="window-body has-scrollbar" id="gb-emoji-scroll">
+									<fieldset>
+										<legend>Usados agora</legend>
+										<div class="gb-emoji-grid"
+										     id="gb-emoji-recent"
+										></div>
+									</fieldset>
+									<fieldset>
+										<legend>Fixos</legend>
+										<div class="gb-emoji-grid"
+										     id="gb-emoji-pinned"
+										></div>
+									</fieldset>
+								</div>
+							</div>
+						</div>
+						<span class="gb-error" id="gb-form-error"></span>
+						<button type="submit" id="gb-submit-btn" class="default">Enviar</button>
+					</div>
+				</form>
+			</div>
+		</dialog>
 
-        <dialog
-            id="about-dialog"
-            class="window active"
-            aria-labelledby="about-dialog-title"
-        >
-            <div class="title-bar">
-                <div class="title-bar-text" id="about-dialog-title">Sobre</div>
-                <div class="title-bar-controls">
-                    <button
-                        class="is-close"
-                        aria-label="Fechar"
-                        id="about-dialog-close"
-                    ></button>
-                </div>
-            </div>
-            <div class="window-body has-space about-body">
-                <div class="about-scroll has-scrollbar" id="about-scroll">
-                    <p class="about-lead">
-                        Este site está sempre mudando. Volte sempre para ver o que
-                        há de novo.
-                    </p>
+		<dialog id="about-dialog"
+		        class="window active"
+		        aria-labelledby="about-dialog-title"
+		>
+			<div class="title-bar">
+				<div class="title-bar-text" id="about-dialog-title">Sobre</div>
+				<div class="title-bar-controls">
+					<button class="is-close"
+					        aria-label="Fechar"
+					        id="about-dialog-close"
+					></button>
+				</div>
+			</div>
+			<div class="window-body has-space about-body">
+				<div class="about-scroll has-scrollbar" id="about-scroll">
+					<p class="about-lead">
+						Este site está sempre mudando. Volte sempre para ver o que
+						há de novo.
+					</p>
 
-                    <fieldset class="about-block">
-                        <legend>
-                            <img
-                                src="assets/images/apps/sysinfo.png"
-                                alt=""
-                                aria-hidden="true"
-                                width="16"
-                                height="16"
-                            >Build
-                        </legend>
-                        <div
-                            id="about-facts"
-                            hx-get="/api/about"
-                            hx-trigger="load"
-                            hx-swap="innerHTML"
-                        >
-                            <p class="about-loading">lendo…</p>
-                        </div>
-                    </fieldset>
+					<fieldset class="about-block">
+						<legend>
+							<img src="assets/images/apps/sysinfo.png"
+							     alt=""
+							     aria-hidden="true"
+							     width="16"
+							     height="16"
+							>Build
+						</legend>
+						<div id="about-facts"
+						     hx-get="/api/about"
+						     hx-trigger="load"
+						     hx-swap="innerHTML"
+						>
+							<p class="about-loading">lendo…</p>
+						</div>
+					</fieldset>
 
-                    <fieldset class="about-block">
-                        <legend>
-                            <img
-                                src="assets/images/apps/privacy.png"
-                                alt=""
-                                aria-hidden="true"
-                                width="16"
-                                height="16"
-                            >Seus dados
-                        </legend>
-                        <p class="about-text">
-                            Nenhum dado do seu computador é coletado, vendido ou
-                            compartilhado. Sem anúncios, sem rastreadores, sem
-                            cookies de terceiros.
-                        </p>
-                        <p class="about-text">
-                            O contador de visitas transforma seu IP e seu navegador
-                            em um código, e guarda só esse código. Dá para contar
-                            visitas sem saber de quem é. O código deste site está
-                            aberto no
-                            <a
-                                href="https://github.com/sittiev/ppp"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >repositório</a>.
-                        </p>
-                    </fieldset>
+					<fieldset class="about-block">
+						<legend>
+							<img src="assets/images/apps/privacy.png"
+							     alt=""
+							     aria-hidden="true"
+							     width="16"
+							     height="16"
+							>Seus dados
+						</legend>
+						<p class="about-text">
+							Nenhum dado do seu computador é coletado, vendido ou
+							compartilhado. Sem anúncios, sem rastreadores, sem
+							cookies de terceiros.
+						</p>
+						<p class="about-text">
+							O contador de visitas transforma seu IP e seu navegador
+							em um código, e guarda só esse código. Dá para contar
+							visitas sem saber de quem é. O código deste site está
+							aberto no
+							<a href="https://github.com/sittiev/ppp"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							>repositório</a>.
+						</p>
+					</fieldset>
 
-                    <fieldset class="about-block">
-                        <legend>
-                            <img
-                                src="assets/images/os/arch.png"
-                                alt=""
-                                aria-hidden="true"
-                                width="16"
-                                height="16"
-                            >O autor
-                        </legend>
-                        <p class="about-text">
-                            O autor do site usa
-                            <a
-                                href="https://archlinux.org"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >Arch</a>, a propósito.
-                        </p>
-                    </fieldset>
+					<fieldset class="about-block">
+						<legend>
+							<img src="assets/images/os/arch.png"
+							     alt=""
+							     aria-hidden="true"
+							     width="16"
+							     height="16"
+							>O autor
+						</legend>
+						<p class="about-text">
+							O autor do site usa
+							<a href="https://archlinux.org"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							>Arch</a>, a propósito.
+						</p>
+					</fieldset>
 
-                    <fieldset class="about-block">
-                        <legend>Dicas</legend>
-                        <ul class="about-tips">
-                            <li>
-                                <img
-                                    src="assets/images/apps/desktop.png"
-                                    alt=""
-                                    aria-hidden="true"
-                                    width="18"
-                                    height="18"
-                                ><b>Desktop</b>
-                                No celular abre tudo, mas a moldura foi desenhada
-                                para janela grande.
-                            </li>
-                            <li>
-                                <img
-                                    src="assets/images/apps/animations.png"
-                                    alt=""
-                                    aria-hidden="true"
-                                    width="18"
-                                    height="18"
-                                ><b>Animações ligadas</b>
-                                Se o sistema pedir menos movimento, a página
-                                obedece e fica sem graça.
-                            </li>
-                            <li>
-                                <img
-                                    src="assets/images/apps/adblock.png"
-                                    alt=""
-                                    aria-hidden="true"
-                                    width="18"
-                                    height="18"
-                                ><b>Adblock desligado</b>
-                                Pode barrar o HTMX, o Last.fm ou o Deezer, e aí o
-                                “Tocando agora” não carrega.
-                            </li>
-                            <li>
-                                <img
-                                    src="assets/images/apps/web-browser.png"
-                                    alt=""
-                                    aria-hidden="true"
-                                    width="18"
-                                    height="18"
-                                ><b>Chrome ou Firefox</b>
-                                Os dois foram testados aqui de verdade. Edge e
-                                Safari devem abrir, mas ninguém mediu.
-                            </li>
-                            <li>
-                                <img
-                                    src="assets/images/apps/theme.png"
-                                    alt=""
-                                    aria-hidden="true"
-                                    width="18"
-                                    height="18"
-                                ><b>Dark Reader desligado</b>
-                                Ele inverte as cores por cima do Aero e o
-                                resultado é um borrão cinza sem forma.
-                            </li>
-                        </ul>
-                    </fieldset>
+					<fieldset class="about-block">
+						<legend>Dicas</legend>
+						<ul class="about-tips">
+							<li>
+								<img src="assets/images/apps/desktop.png"
+								     alt=""
+								     aria-hidden="true"
+								     width="18"
+								     height="18"
+								><b>Desktop</b>
+								No celular abre tudo, mas a moldura foi desenhada
+								para janela grande.
+							</li>
+							<li>
+								<img src="assets/images/apps/animations.png"
+								     alt=""
+								     aria-hidden="true"
+								     width="18"
+								     height="18"
+								><b>Animações ligadas</b>
+								Se o sistema pedir menos movimento, a página
+								obedece e fica sem graça.
+							</li>
+							<li>
+								<img src="assets/images/apps/adblock.png"
+								     alt=""
+								     aria-hidden="true"
+								     width="18"
+								     height="18"
+								><b>Adblock desligado</b>
+								Pode barrar o HTMX, o Last.fm ou o Deezer, e aí o
+								“Tocando agora” não carrega.
+							</li>
+							<li>
+								<img src="assets/images/apps/web-browser.png"
+								     alt=""
+								     aria-hidden="true"
+								     width="18"
+								     height="18"
+								><b>Chrome ou Firefox</b>
+								Os dois foram testados aqui de verdade. Edge e
+								Safari devem abrir, mas ninguém mediu.
+							</li>
+							<li>
+								<img src="assets/images/apps/theme.png"
+								     alt=""
+								     aria-hidden="true"
+								     width="18"
+								     height="18"
+								><b>Dark Reader desligado</b>
+								Ele inverte as cores por cima do Aero e o
+								resultado é um borrão cinza sem forma.
+							</li>
+						</ul>
+					</fieldset>
 
-                    <fieldset class="about-block">
-                        <legend>
-                            <img
-                                src="assets/images/apps/bug.png"
-                                alt=""
-                                aria-hidden="true"
-                                width="16"
-                                height="16"
-                            >Achei um bug
-                        </legend>
-                        <p class="about-text">
-                            Se algo quebrou ou te incomodou, conta lá, mesmo que
-                            você não saiba explicar direito:
-                        </p>
-                        <ol class="about-steps">
-                            <li>
-                                Abre a aba
-                                <a
-                                    href="https://github.com/sittiev/ppp/issues"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >Issues</a>
-                                do repositório.
-                            </li>
-                            <li>
-                                Clica em <strong>New issue</strong> e escreve o
-                                que você tentou fazer, em uma frase.
-                            </li>
-                            <li>
-                                Se a página fez alguma coisa estranha, manda o
-                                que apareceu na tela. Print vale mais que
-                                descrição.
-                            </li>
-                            <li>
-                                Escreve do jeito que você falaria. Um relato torto
-                                vale mais do que um bug que ninguém contou.
-                            </li>
-                        </ol>
-                        <p class="about-cta-row">
-                            <a
-                                role="button"
-                                class="default"
-                                href="https://github.com/sittiev/ppp/issues"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >Reportar bug</a>
-                        </p>
-                    </fieldset>
-                </div>
-            </div>
-        </dialog>
+					<fieldset class="about-block">
+						<legend>
+							<img src="assets/images/apps/bug.png"
+							     alt=""
+							     aria-hidden="true"
+							     width="16"
+							     height="16"
+							>Achei um bug
+						</legend>
+						<p class="about-text">
+							Se algo quebrou ou te incomodou, conta lá, mesmo que
+							você não saiba explicar direito:
+						</p>
+						<ol class="about-steps">
+							<li>
+								Abre a aba
+								<a href="https://github.com/sittiev/ppp/issues"
+								   target="_blank"
+								   rel="noopener noreferrer"
+								>Issues</a>
+								do repositório.
+							</li>
+							<li>
+								Clica em <strong>New issue</strong> e escreve o
+								que você tentou fazer, em uma frase.
+							</li>
+							<li>
+								Se a página fez alguma coisa estranha, manda o
+								que apareceu na tela. Print vale mais que
+								descrição.
+							</li>
+							<li>
+								Escreve do jeito que você falaria. Um relato torto
+								vale mais do que um bug que ninguém contou.
+							</li>
+						</ol>
+						<p class="about-cta-row">
+							<a role="button"
+							   class="default"
+							   href="https://github.com/sittiev/ppp/issues"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							>Reportar bug</a>
+						</p>
+					</fieldset>
+				</div>
+			</div>
+		</dialog>
 
-        <dialog
-            id="wmp-dialog"
-            class="window active"
-            aria-labelledby="wmp-dialog-title"
-        >
-            <div class="title-bar">
-                <div class="title-bar-text" id="wmp-dialog-title">
-                    <img
-                        class="title-icon"
-                        src="assets/images/apps/player.d45d301d.webp"
-                        alt=""
-                        aria-hidden="true"
-                        width="16"
-                        height="16"
-                    >Windows Media Player
-                </div>
-                <div class="title-bar-controls">
-                    <button
-                        class="is-close"
-                        aria-label="Fechar"
-                        id="wmp-dialog-close"
-                    ></button>
-                </div>
-            </div>
-            <div class="w7-shell w7-shell-player">
-                <div class="w7-addressbar">
-                    <span class="w7-nav" aria-hidden="true">
-                        <span class="w7-nav-btn is-back"></span>
-                        <span class="w7-nav-btn is-forward"></span>
-                    </span>
-                    <span class="w7-crumbs">
-                        <button class="w7-crumb">Biblioteca</button>
-                        <span class="w7-caret" aria-hidden="true"></span>
-                        <button class="w7-crumb is-current">Música</button>
-                        <span class="w7-caret" aria-hidden="true"></span>
-                    </span>
-                </div>
-                <ul class="w7-toolbar">
-                    <li>
-                        <button class="w7-toolbar-btn">Organizar<span class="w7-caret" aria-hidden="true"></span></button>
-                    </li>
-                    <li>
-                        <button class="w7-toolbar-btn" disabled>Stream</button>
-                    </li>
-                </ul>
-                <div class="w7-body w7-body-player">
-                    <div class="wmp-now" id="wmp-now" hidden>
-                        <img class="wmp-art" id="wmp-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="88" height="88">
-                        <div class="wmp-info">
-                            <p class="wmp-title" id="wmp-title">…</p>
-                            <p class="wmp-artist" id="wmp-artist">…</p>
-                            <p class="wmp-album" id="wmp-album"></p>
-                        </div>
-                    </div>
-                    <div class="wmp-empty" id="wmp-empty">
-                        <p>Não há itens na sua biblioteca.</p>
-                        <p>
-                            Clique em Organizar, depois clique em Gerir
-                            bibliotecas para incluir itens.
-                        </p>
-                    </div>
-                </div>
-                <div class="wmp-footer">
-                    <input
-                        class="wmp-progress"
-                        id="wmp-progress"
-                        type="range"
-                        min="0"
-                        max="30"
-                        step="0.1"
-                        value="0"
-                        aria-label="Progresso"
-                        disabled
-                    >
-                    <div class="wmp-pill">
-                        <button class="wmp-btn is-active" id="wmp-shuffle" aria-label="Aleatório" aria-pressed="true">
-                            <svg viewBox="0 0 1792 1600" aria-hidden="true"><path fill="currentColor" d="M666 449q-60 92-137 273q-22-45-37-72.5T451.5 586t-51-56.5t-63-35T256 480H32q-14 0-23-9t-9-23V256q0-14 9-23t23-9h224q250 0 410 225m1126 799q0 14-9 23l-320 320q-9 9-23 9q-13 0-22.5-9.5t-9.5-22.5v-192q-32 0-85 .5t-81 1t-73-1t-71-5t-64-10.5t-63-18.5t-58-28.5t-59-40t-55-53.5t-56-69.5q59-93 136-273q22 45 37 72.5t40.5 63.5t51 56.5t63 35t81.5 14.5h256V928q0-14 9-23t23-9q12 0 24 10l319 319q9 9 9 23m0-896q0 14-9 23l-320 320q-9 9-23 9q-13 0-22.5-9.5T1408 672V480h-256q-48 0-87 15t-69 45t-51 61.5t-45 77.5q-32 62-78 171q-29 66-49.5 111t-54 105t-64 100t-74 83t-90 68.5t-106.5 42t-128 16.5H32q-14 0-23-9t-9-23v-192q0-14 9-23t23-9h224q48 0 87-15t69-45t51-61.5t45-77.5q32-62 78-171q29-66 49.5-111t54-105t64-100t74-83t90-68.5t106.5-42t128-16.5h256V32q0-14 9-23t23-9q12 0 24 10l319 319q9 9 9 23"/></svg>
-                        </button>
-                        <button class="wmp-btn is-active" id="wmp-loop" aria-label="Repetir" aria-pressed="true">
-                            <svg viewBox="0 0 1536 1536" aria-hidden="true"><path fill="currentColor" d="M1536 128v448q0 26-19 45t-45 19h-448q-42 0-59-40q-17-39 14-69l138-138Q969 256 768 256q-104 0-198.5 40.5T406 406T296.5 569.5T256 768t40.5 198.5T406 1130t163.5 109.5T768 1280q119 0 225-52t179-147q7-10 23-12q15 0 25 9l137 138q9 8 9.5 20.5t-7.5 22.5q-109 132-264 204.5T768 1536q-156 0-298-61t-245-164t-164-245T0 768t61-298t164-245T470 61T768 0q147 0 284.5 55.5T1297 212l130-129q29-31 70-14q39 17 39 59"/></svg>
-                        </button>
-                        <button class="wmp-btn" id="wmp-stop" aria-label="Parar" disabled>
-                            <svg viewBox="0 0 1536 1536" aria-hidden="true"><path fill="currentColor" d="M1536 64v1408q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h1408q26 0 45 19t19 45"/></svg>
-                        </button>
-                        <button class="wmp-btn is-nav is-prev" aria-label="Faixa anterior" disabled>
-                            <svg viewBox="0 0 1792 1536" aria-hidden="true"><path fill="currentColor" d="M1747 13q19-19 32-13t13 32v1472q0 26-13 32t-32-13l-710-710q-9-9-13-19v710q0 26-13 32t-32-13L269 813q-9-9-13-19v678q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h128q26 0 45 19t19 45v678q4-10 13-19L979 13q19-19 32-13t13 32v710q4-10 13-19z"/></svg>
-                        </button>
-                        <button class="wmp-btn is-main" id="wmp-toggle" aria-label="Reproduzir" disabled>
-                            <svg class="wmp-icon-play" viewBox="0 0 1408 1600" aria-hidden="true"><path fill="currentColor" d="M1384 831L56 1569q-23 13-39.5 3T0 1536V64q0-26 16.5-36T56 31l1328 738q23 13 23 31t-23 31"/></svg>
-                            <svg class="wmp-icon-pause" viewBox="0 0 1536 1536" aria-hidden="true" hidden><path fill="currentColor" d="M512 64v1408q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h384q26 0 45 19t19 45m1024 0v1408q0 26-19 45t-45 19h-384q-26 0-45-19t-19-45V64q0-26 19-45t45-19h384q26 0 45 19t19 45"/></svg>
-                        </button>
-                        <button class="wmp-btn is-nav is-next" aria-label="Faixa seguinte" disabled>
-                            <svg viewBox="0 0 1792 1536" aria-hidden="true"><g transform="translate(1792 0) scale(-1 1)"><path fill="currentColor" d="M1747 13q19-19 32-13t13 32v1472q0 26-13 32t-32-13l-710-710q-9-9-13-19v710q0 26-13 32t-32-13L269 813q-9-9-13-19v678q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h128q26 0 45 19t19 45v678q4-10 13-19L979 13q19-19 32-13t13 32v710q4-10 13-19z"/></g></svg>
-                        </button>
-                        <button class="wmp-btn" id="wmp-mute" aria-label="Silenciar">
-                            <svg viewBox="0 0 1664 1472" aria-hidden="true"><path fill="currentColor" d="M768 192v1088q0 26-19 45t-45 19t-45-19L326 992H64q-26 0-45-19T0 928V544q0-26 19-45t45-19h262l333-333q19-19 45-19t45 19t19 45m384 544q0 76-42.5 141.5T997 971q-10 5-25 5q-26 0-45-18.5T908 912q0-21 12-35.5t29-25t34-23t29-36t12-56.5t-12-56.5t-29-36t-34-23t-29-25t-12-35.5q0-27 19-45.5t45-18.5q15 0 25 5q70 27 112.5 93t42.5 142m256 0q0 153-85 282.5T1098 1207q-13 5-25 5q-27 0-46-19t-19-45q0-39 39-59q56-29 76-44q74-54 115.5-135.5T1280 736t-41.5-173.5T1123 427q-20-15-76-44q-39-20-39-59q0-26 19-45t45-19q13 0 26 5q140 59 225 188.5t85 282.5m256 0q0 230-127 422.5T1199 1442q-13 5-26 5q-26 0-45-19t-19-45q0-36 39-59q7-4 22.5-10.5t22.5-10.5q46-25 82-51q123-91 192-227t69-289t-69-289t-192-227q-36-26-82-51q-7-4-22.5-10.5T1148 148q-39-23-39-59q0-26 19-45t45-19q13 0 26 5q211 91 338 283.5T1664 736"/></svg>
-                        </button>
-                        <input
-                            class="wmp-volume"
-                            id="wmp-volume"
-                            type="range"
-                            min="0"
-                            max="100"
-                            value="70"
-                            aria-label="Volume"
-                        >
-                    </div>
-                </div>
-            </div>
-        </dialog>
+		<dialog id="wmp-dialog"
+		        class="window active"
+		        aria-labelledby="wmp-dialog-title"
+		>
+			<div class="title-bar">
+				<div class="title-bar-text" id="wmp-dialog-title">
+					<img class="title-icon"
+					     src="assets/images/apps/player.d45d301d.webp"
+					     alt=""
+					     aria-hidden="true"
+					     width="16"
+					     height="16"
+					>Windows Media Player
+				</div>
+				<div class="title-bar-controls">
+					<button class="is-close"
+					        aria-label="Fechar"
+					        id="wmp-dialog-close"
+					></button>
+				</div>
+			</div>
+			<div class="w7-shell w7-shell-player">
+				<div class="w7-addressbar">
+					<span class="w7-nav" aria-hidden="true">
+						<span class="w7-nav-btn is-back"></span>
+						<span class="w7-nav-btn is-forward"></span>
+					</span>
+					<span class="w7-crumbs">
+						<button class="w7-crumb">Biblioteca</button>
+						<span class="w7-caret" aria-hidden="true"></span>
+						<button class="w7-crumb is-current">Música</button>
+						<span class="w7-caret" aria-hidden="true"></span>
+					</span>
+				</div>
+				<ul class="w7-toolbar">
+					<li>
+						<button class="w7-toolbar-btn">Organizar<span class="w7-caret" aria-hidden="true"></span></button>
+					</li>
+					<li>
+						<button class="w7-toolbar-btn" disabled>Stream</button>
+					</li>
+				</ul>
+				<div class="w7-body w7-body-player">
+					<div class="wmp-now" id="wmp-now" hidden>
+						<img class="wmp-art" id="wmp-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="88" height="88">
+						<div class="wmp-info">
+							<p class="wmp-title" id="wmp-title">…</p>
+							<p class="wmp-artist" id="wmp-artist">…</p>
+							<p class="wmp-album" id="wmp-album"></p>
+						</div>
+					</div>
+					<div class="wmp-empty" id="wmp-empty">
+						<p>Não há itens na sua biblioteca.</p>
+						<p>
+							Clique em Organizar, depois clique em Gerir
+							bibliotecas para incluir itens.
+						</p>
+					</div>
+				</div>
+				<div class="wmp-footer">
+					<input class="wmp-progress"
+					       id="wmp-progress"
+					       type="range"
+					       min="0"
+					       max="30"
+					       step="0.1"
+					       value="0"
+					       aria-label="Progresso"
+					       disabled
+					>
+					<div class="wmp-pill">
+						<button class="wmp-btn is-active" id="wmp-shuffle" aria-label="Aleatório" aria-pressed="true">
+							<svg viewBox="0 0 1792 1600" aria-hidden="true"><path fill="currentColor" d="M666 449q-60 92-137 273q-22-45-37-72.5T451.5 586t-51-56.5t-63-35T256 480H32q-14 0-23-9t-9-23V256q0-14 9-23t23-9h224q250 0 410 225m1126 799q0 14-9 23l-320 320q-9 9-23 9q-13 0-22.5-9.5t-9.5-22.5v-192q-32 0-85 .5t-81 1t-73-1t-71-5t-64-10.5t-63-18.5t-58-28.5t-59-40t-55-53.5t-56-69.5q59-93 136-273q22 45 37 72.5t40.5 63.5t51 56.5t63 35t81.5 14.5h256V928q0-14 9-23t23-9q12 0 24 10l319 319q9 9 9 23m0-896q0 14-9 23l-320 320q-9 9-23 9q-13 0-22.5-9.5T1408 672V480h-256q-48 0-87 15t-69 45t-51 61.5t-45 77.5q-32 62-78 171q-29 66-49.5 111t-54 105t-64 100t-74 83t-90 68.5t-106.5 42t-128 16.5H32q-14 0-23-9t-9-23v-192q0-14 9-23t23-9h224q48 0 87-15t69-45t51-61.5t45-77.5q32-62 78-171q29-66 49.5-111t54-105t64-100t74-83t90-68.5t106.5-42t128-16.5h256V32q0-14 9-23t23-9q12 0 24 10l319 319q9 9 9 23"/></svg>
+						</button>
+						<button class="wmp-btn is-active" id="wmp-loop" aria-label="Repetir" aria-pressed="true">
+							<svg viewBox="0 0 1536 1536" aria-hidden="true"><path fill="currentColor" d="M1536 128v448q0 26-19 45t-45 19h-448q-42 0-59-40q-17-39 14-69l138-138Q969 256 768 256q-104 0-198.5 40.5T406 406T296.5 569.5T256 768t40.5 198.5T406 1130t163.5 109.5T768 1280q119 0 225-52t179-147q7-10 23-12q15 0 25 9l137 138q9 8 9.5 20.5t-7.5 22.5q-109 132-264 204.5T768 1536q-156 0-298-61t-245-164t-164-245T0 768t61-298t164-245T470 61T768 0q147 0 284.5 55.5T1297 212l130-129q29-31 70-14q39 17 39 59"/></svg>
+						</button>
+						<button class="wmp-btn" id="wmp-stop" aria-label="Parar" disabled>
+							<svg viewBox="0 0 1536 1536" aria-hidden="true"><path fill="currentColor" d="M1536 64v1408q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h1408q26 0 45 19t19 45"/></svg>
+						</button>
+						<button class="wmp-btn is-nav is-prev" aria-label="Faixa anterior" disabled>
+							<svg viewBox="0 0 1792 1536" aria-hidden="true"><path fill="currentColor" d="M1747 13q19-19 32-13t13 32v1472q0 26-13 32t-32-13l-710-710q-9-9-13-19v710q0 26-13 32t-32-13L269 813q-9-9-13-19v678q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h128q26 0 45 19t19 45v678q4-10 13-19L979 13q19-19 32-13t13 32v710q4-10 13-19z"/></svg>
+						</button>
+						<button class="wmp-btn is-main" id="wmp-toggle" aria-label="Reproduzir" disabled>
+							<svg class="wmp-icon-play" viewBox="0 0 1408 1600" aria-hidden="true"><path fill="currentColor" d="M1384 831L56 1569q-23 13-39.5 3T0 1536V64q0-26 16.5-36T56 31l1328 738q23 13 23 31t-23 31"/></svg>
+							<svg class="wmp-icon-pause" viewBox="0 0 1536 1536" aria-hidden="true" hidden><path fill="currentColor" d="M512 64v1408q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h384q26 0 45 19t19 45m1024 0v1408q0 26-19 45t-45 19h-384q-26 0-45-19t-19-45V64q0-26 19-45t45-19h384q26 0 45 19t19 45"/></svg>
+						</button>
+						<button class="wmp-btn is-nav is-next" aria-label="Faixa seguinte" disabled>
+							<svg viewBox="0 0 1792 1536" aria-hidden="true"><g transform="translate(1792 0) scale(-1 1)"><path fill="currentColor" d="M1747 13q19-19 32-13t13 32v1472q0 26-13 32t-32-13l-710-710q-9-9-13-19v710q0 26-13 32t-32-13L269 813q-9-9-13-19v678q0 26-19 45t-45 19H64q-26 0-45-19t-19-45V64q0-26 19-45T64 0h128q26 0 45 19t19 45v678q4-10 13-19L979 13q19-19 32-13t13 32v710q4-10 13-19z"/></g></svg>
+						</button>
+						<button class="wmp-btn" id="wmp-mute" aria-label="Silenciar">
+							<svg viewBox="0 0 1664 1472" aria-hidden="true"><path fill="currentColor" d="M768 192v1088q0 26-19 45t-45 19t-45-19L326 992H64q-26 0-45-19T0 928V544q0-26 19-45t45-19h262l333-333q19-19 45-19t45 19t19 45m384 544q0 76-42.5 141.5T997 971q-10 5-25 5q-26 0-45-18.5T908 912q0-21 12-35.5t29-25t34-23t29-36t12-56.5t-12-56.5t-29-36t-34-23t-29-25t-12-35.5q0-27 19-45.5t45-18.5q15 0 25 5q70 27 112.5 93t42.5 142m256 0q0 153-85 282.5T1098 1207q-13 5-25 5q-27 0-46-19t-19-45q0-39 39-59q56-29 76-44q74-54 115.5-135.5T1280 736t-41.5-173.5T1123 427q-20-15-76-44q-39-20-39-59q0-26 19-45t45-19q13 0 26 5q140 59 225 188.5t85 282.5m256 0q0 230-127 422.5T1199 1442q-13 5-26 5q-26 0-45-19t-19-45q0-36 39-59q7-4 22.5-10.5t22.5-10.5q46-25 82-51q123-91 192-227t69-289t-69-289t-192-227q-36-26-82-51q-7-4-22.5-10.5T1148 148q-39-23-39-59q0-26 19-45t45-19q13 0 26 5q211 91 338 283.5T1664 736"/></svg>
+						</button>
+						<input class="wmp-volume"
+						       id="wmp-volume"
+						       type="range"
+						       min="0"
+						       max="100"
+						       value="70"
+						       aria-label="Volume"
+						>
+					</div>
+				</div>
+			</div>
+		</dialog>
 
-        <dialog
-            id="games-dialog"
-            class="window active"
-        >
-                <div class="title-bar">
-                <span class="title-bar-text" style="flex:1"></span>
-                <div class="title-bar-controls">
-                    <button aria-label="Close" id="games-dialog-close"></button>
-                </div>
-            </div>
-        <div class="w7-shell w7-shell-games">
-                <div class="w7-addressbar is-explorer">
-                    <span class="w7-nav" aria-hidden="true">
-                        <span class="w7-nav-btn is-back"></span>
-                        <span class="w7-nav-btn is-forward"></span>
-                    </span>
-                    <span class="w7-path">
-                        <img
-                            src="assets/images/apps/games.e71bd970.webp"
-                            alt=""
-                            aria-hidden="true"
-                            width="16"
-                            height="16"
-                        >
-                        <button class="w7-path-crumb">Jogos</button>
-                        <span class="w7-caret" aria-hidden="true"></span>
-                    </span>
-                    <button class="w7-refresh" aria-label="Atualizar">
-                        <img
-                            src="assets/images/apps/fileexplorer-refresh.7f376545.webp"
-                            alt=""
-                            aria-hidden="true"
-                            width="16"
-                            height="16"
-                        >
-                    </button>
-                    <input
-                        type="search"
-                        class="w7-search"
-                        id="games-search"
-                        placeholder="Pesquisar Jogos"
-                        aria-label="Pesquisar Jogos"
-                        autocomplete="off"
-                    >
-                </div>
-                <ul class="w7-toolbar">
-                    <li class="w7-menu-wrap">
-                        <button
-                            class="w7-toolbar-btn"
-                            id="games-organize"
-                            aria-haspopup="true"
-                            aria-expanded="false"
-                        >Organizar<span class="w7-caret" aria-hidden="true"></span></button>
-                        <div class="w7-menu" id="games-menu" hidden>
-                            <button data-games-view="tiles">Estante</button>
-                        </div>
-                    </li>
-                    <li class="w7-toolbar-spacer"></li>
-                </ul>
-                <div class="w7-body w7-body-games">
-                    <details class="w7-group" open>
-                        <summary>
-                            <span class="w7-group-title"
-                                >Jogos (<span id="games-group-count"
-                                    >11</span
-                                >)</span
-                            >
-                        </summary>
-                        <div class="w7-listview" id="games-list">
-                            <button
-                                class="game-row"
-                                data-url="https://vel.gg"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/cod-black-ops.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>Call Of Duty Black Ops 1</b>
-                                    <span>vel.gg</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://wasmarcade.com/vice-city"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/gta-vice-city.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>GTA Vice City</b>
-                                    <span>wasmarcade.com</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://x8bitrain.github.io/webXash/"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/half-life.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>Half-Life</b>
-                                    <span>x8bitrain.github.io</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://johnimril.github.io/diablo_web/"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/diablo.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>Diablo</b>
-                                    <span>johnimril.github.io</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://skate.aaddpp.lol/"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/skate-3.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>Skate 3</b>
-                                    <span>skate.aaddpp.lol</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://shar-wasm.cjoseph.workers.dev/?skipmovie"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/simpsons-hit-and-run.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>The Simpsons Hit &amp; Run</b>
-                                    <span>shar-wasm</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://zombies.bitcoinsapi.com/"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/cod-black-ops-2.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>Call of Duty Zombies</b>
-                                    <span>zombies.bitcoinsapi.com</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://bunnyhop.lol"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/counter-strike-source.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>CS:S BunnyHop</b>
-                                    <span>bunnyhop.lol</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://pes6.optijuegos.net/"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/pes-6.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>PES 6</b>
-                                    <span>OptiJuegos</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://wasm.rip/files/peak/PEAK.html"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/peak.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>PEAK</b>
-                                    <span>wasm.rip</span>
-                                </span>
-                            </button>
-                            <button
-                                class="game-row"
-                                data-url="https://wasm.rip/files/hcr/index.html"
-                            >
-                                <span class="game-cover">
-                                    <img
-                                        src="/assets/images/covers/hill-climb-racing.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="game-row-text">
-                                    <b>Hill Climb Racing</b>
-                                    <span>wasm.rip</span>
-                                </span>
-                            </button>
-                        </div>
-                    </details>
-                    <p class="games-empty" id="games-empty" hidden>
-                        Nenhum jogo encontrado.
-                    </p>
-                </div>
-                <dialog class="games-inspect" id="games-inspect">
-                    <div class="gi-scene" id="gi-scene">
-                        <div class="gi-rig">
-                            <div class="gi-case" id="gi-case">
-                                <span class="gi-face gi-back">
-                                    <b id="gi-back-title"></b>
-                                </span>
-                                <span class="gi-face gi-edge"></span>
-                                <span class="gi-face gi-spine">
-                                    <b id="gi-spine-title"></b>
-                                </span>
-                                <span class="gi-tray"></span>
-                                <span class="gi-disc" id="gi-disc">
-                                    <img
-                                        id="gi-disc-img"
-                                        src="/assets/images/covers/cod-black-ops.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                                <span class="gi-lid" id="gi-lid">
-                                    <img
-                                        class="gi-lid-face"
-                                        id="gi-lid-face"
-                                        src="/assets/images/covers/cod-black-ops.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                    <img
-                                        class="gi-lid-inner"
-                                        id="gi-lid-inner"
-                                        src="/assets/images/covers/cod-black-ops.webp?v=__V__"
-                                        alt=""
-                                        draggable="false"
-                                    >
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="gi-hint">Arraste para girar a caixa</p>
-                    <div class="gi-hud">
-                        <div class="gi-meta">
-                            <b id="gi-title"></b>
-                            <span id="gi-origin"></span>
-                        </div>
-                        <div class="gi-actions">
-                            <button
-                                class="gi-btn"
-                                id="gi-open"
-                                aria-pressed="false"
-                            >Abrir caixa</button>
-                            <button class="gi-btn is-primary" id="gi-play"
-                                >Jogar</button
-                            >
-                            <button class="gi-btn" id="gi-back">Voltar</button>
-                        </div>
-                    </div>
-                </dialog>
-            </div>
-        </dialog>
+		<dialog id="games-dialog"
+		        class="window active"
+		>
+			<div class="title-bar">
+				<span class="title-bar-text" style="flex:1"></span>
+				<div class="title-bar-controls">
+					<button aria-label="Close" id="games-dialog-close"></button>
+				</div>
+			</div>
+			<div class="w7-shell w7-shell-games">
+				<div class="w7-addressbar is-explorer">
+					<span class="w7-nav" aria-hidden="true">
+						<span class="w7-nav-btn is-back"></span>
+						<span class="w7-nav-btn is-forward"></span>
+					</span>
+					<span class="w7-path">
+						<img src="assets/images/apps/games.e71bd970.webp"
+						     alt=""
+						     aria-hidden="true"
+						     width="16"
+						     height="16"
+						>
+						<button class="w7-path-crumb">Jogos</button>
+						<span class="w7-caret" aria-hidden="true"></span>
+					</span>
+					<button class="w7-refresh" aria-label="Atualizar">
+						<img src="assets/images/apps/fileexplorer-refresh.7f376545.webp"
+						     alt=""
+						     aria-hidden="true"
+						     width="16"
+						     height="16"
+						>
+					</button>
+					<input type="search"
+					       class="w7-search"
+					       id="games-search"
+					       placeholder="Pesquisar Jogos"
+					       aria-label="Pesquisar Jogos"
+					       autocomplete="off"
+					>
+				</div>
+				<ul class="w7-toolbar">
+					<li class="w7-menu-wrap">
+						<button class="w7-toolbar-btn"
+						        id="games-organize"
+						        aria-haspopup="true"
+						        aria-expanded="false"
+						>Organizar<span class="w7-caret" aria-hidden="true"></span></button>
+						<div class="w7-menu" id="games-menu" hidden>
+							<button data-games-view="tiles">Estante</button>
+						</div>
+					</li>
+					<li class="w7-toolbar-spacer"></li>
+				</ul>
+				<div class="w7-body w7-body-games">
+					<details class="w7-group" open>
+						<summary>
+							<span class="w7-group-title">Jogos (<span id="games-group-count">11</span>)</span>
+						</summary>
+						<div class="w7-listview" id="games-list">
+							<button class="game-row"
+							        data-url="https://vel.gg"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/cod-black-ops.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>Call Of Duty Black Ops 1</b>
+									<span>vel.gg</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://wasmarcade.com/vice-city"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/gta-vice-city.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>GTA Vice City</b>
+									<span>wasmarcade.com</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://x8bitrain.github.io/webXash/"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/half-life.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>Half-Life</b>
+									<span>x8bitrain.github.io</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://johnimril.github.io/diablo_web/"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/diablo.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>Diablo</b>
+									<span>johnimril.github.io</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://skate.aaddpp.lol/"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/skate-3.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>Skate 3</b>
+									<span>skate.aaddpp.lol</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://shar-wasm.cjoseph.workers.dev/?skipmovie"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/simpsons-hit-and-run.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>The Simpsons Hit &amp; Run</b>
+									<span>shar-wasm</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://zombies.bitcoinsapi.com/"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/cod-black-ops-2.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>Call of Duty Zombies</b>
+									<span>zombies.bitcoinsapi.com</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://bunnyhop.lol"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/counter-strike-source.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>CS:S BunnyHop</b>
+									<span>bunnyhop.lol</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://pes6.optijuegos.net/"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/pes-6.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>PES 6</b>
+									<span>OptiJuegos</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://wasm.rip/files/peak/PEAK.html"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/peak.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>PEAK</b>
+									<span>wasm.rip</span>
+								</span>
+							</button>
+							<button class="game-row"
+							        data-url="https://wasm.rip/files/hcr/index.html"
+							>
+								<span class="game-cover">
+									<img src="/assets/images/covers/hill-climb-racing.webp?v=__V__"
+									     alt=""
+									     draggable="false"
+									>
+								</span>
+								<span class="game-row-text">
+									<b>Hill Climb Racing</b>
+									<span>wasm.rip</span>
+								</span>
+							</button>
+						</div>
+					</details>
+					<p class="games-empty" id="games-empty" hidden>
+						Nenhum jogo encontrado.
+					</p>
+				</div>
+				<dialog class="games-inspect" id="games-inspect">
+					<div class="isp-stage" id="isp-stage">
+						<div class="isp-rot" id="isp-rot">
+							<div class="isp-case">
+								<div class="isp-face isp-inner"></div>
+								<div class="isp-face isp-backout">
+									<img id="isp-back-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
+								</div>
+								<div class="isp-lid">
+									<div class="isp-face isp-lid-front">
+										<img id="isp-front" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+									</div>
+									<div class="isp-face isp-lid-back">
+										<img class="isp-manual" id="isp-manual" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+										<span class="ins-clip"></span>
+										<span class="ins-clip b"></span>
+									</div>
+								</div>
+								<div class="isp-face isp-spine">
+									<img id="isp-spine" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
+									<span id="isp-spine-text"></span>
+								</div>
+								<div class="isp-face isp-edge-r"></div>
+								<div class="isp-face isp-edge-t"></div>
+								<div class="isp-face isp-edge-b"></div>
+							</div>
+							<div class="isp-disc" id="isp-disc">
+								<span class="isp-face isp-disc-top" id="isp-disc-top"></span>
+								<span class="isp-face isp-disc-bottom"></span>
+								<span class="isp-hub"></span>
+								<span class="isp-ring"></span>
+							</div>
+						</div>
+					</div>
+					<div class="isp-hud">
+						<p class="isp-step" id="isp-step"></p>
+						<h2 class="isp-title" id="isp-title">Jogo</h2>
+						<p class="isp-origin" id="isp-origin"></p>
+						<div class="isp-actions">
+							<button class="isp-btn" id="isp-advance">Abrir caixa</button>
+							<button class="isp-btn is-primary" id="isp-play">Jogar</button>
+							<button class="isp-btn" id="isp-back">Fechar</button>
+						</div>
+						<p class="isp-hint">Arraste para girar. Setas viram. Role para aproximar.</p>
+					</div>
+				</dialog>
+			</div>
+		</dialog>
 
-        <script src="https://cdn.jsdelivr.net/npm/danmaku@2.0.10/dist/danmaku.min.js"></script>
-        <script src="assets/player.js?v=__V__" defer></script>
-        <script src="assets/accent.js?v=__V__" defer></script>
-        <script src="assets/avatar.js?v=__V__" defer></script>
-        <script src="assets/windows.js?v=__V__" defer></script>
-        <script src="assets/app.js?v=__V__" defer></script>
-        <script src="assets/gb-emoticons.js?v=__V__" defer></script>
-        <script src="assets/guestbook.js?v=__V__" defer></script>
-        <script src="assets/vista-scrollbar.js?v=__V__" defer></script>
-    </body>
+		<dialog id="theme-dialog"
+		        class="window active"
+		        aria-labelledby="theme-dialog-title"
+		>
+			<div class="title-bar">
+				<div class="title-bar-text" id="theme-dialog-title">Personalização</div>
+				<div class="title-bar-controls">
+					<button aria-label="Close" id="theme-dialog-close"></button>
+				</div>
+			</div>
+			<div class="window-body has-space theme-body">
+				<fieldset class="theme-section">
+					<legend>Cor das janelas</legend>
+					<div class="theme-mode-option">
+						<input type="radio"
+						       name="theme-mode"
+						       value="1"
+						       id="mode-avatar"
+						>
+						<label for="mode-avatar">
+							<span>Acompanhar o avatar do Discord</span>
+							<small>O acento das janelas segue a cor do avatar. O plano de fundo recebe o mesmo tom.</small>
+						</label>
+					</div>
+					<div class="theme-mode-option">
+						<input type="radio"
+						       name="theme-mode"
+						       value="2"
+						       id="mode-wallpaper"
+						>
+						<label for="mode-wallpaper">
+							<span>Acompanhar o plano de fundo</span>
+							<small>O acento das janelas sai do wallpaper escolhido. O plano de fundo mantém as cores originais.</small>
+						</label>
+					</div>
+				</fieldset>
+				<fieldset class="theme-section">
+					<legend>Plano de fundo</legend>
+					<div id="theme-wallpaper-grid"
+					     class="theme-wallpaper-grid"
+					     role="listbox"
+					     aria-label="Planos de fundo"
+					></div>
+				</fieldset>
+			</div>
+		</dialog>
+
+		<script src="https://cdn.jsdelivr.net/npm/danmaku@2.0.10/dist/danmaku.min.js"></script>
+		<script src="assets/player.js?v=__V__" defer></script>
+		<script src="assets/accent.js?v=__V__" defer></script>
+		<script src="assets/avatar.js?v=__V__" defer></script>
+		<script src="assets/windows.js?v=__V__" defer></script>
+		<script src="assets/app.js?v=__V__" defer></script>
+		<script src="assets/theme.js?v=__V__" defer></script>
+		<script src="assets/gb-emoticons.js?v=__V__" defer></script>
+		<script src="assets/guestbook.js?v=__V__" defer></script>
+		<script src="assets/vista-scrollbar.js?v=__V__" defer></script>
+	</body>
 </html>

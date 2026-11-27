@@ -1,53 +1,55 @@
 (() => {
-    var SAMPLE_STEP = 10;
-    var BUCKET_SHIFT = 6;
-    var TOP_BUCKETS = 5;
-    var MIN_SATURATION = 8;
-    var MIN_LIGHT_BUCKETS = 2;
-    var MIN_LIGHTNESS = (40 / 255) * 100;
-    var RETRY_DELAYS = [0, 500, 1000];
+    const SAMPLE_STEP = 10;
+    const BUCKET_SHIFT = 6;
+    const TOP_BUCKETS = 5;
+    const MIN_SATURATION = 8;
+    const MIN_LIGHT_BUCKETS = 2;
+    const MIN_LIGHTNESS = (40 / 255) * 100;
+    const RETRY_DELAYS = [0, 500, 1000];
+
+    let currentMode = 1;
 
     function clamp(value, min, max) {
         return Math.min(Math.max(value, min), max);
     }
 
     function dominantVibrant(image) {
-        var width = image.naturalWidth;
-        var height = image.naturalHeight;
-        var canvas = document.createElement("canvas");
+        const width = image.naturalWidth;
+        const height = image.naturalHeight;
+        const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
-        var ctx = canvas.getContext("2d", { willReadFrequently: true });
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
         ctx.drawImage(image, 0, 0, width, height);
-        var pixels = ctx.getImageData(0, 0, width, height).data;
-        var levels = 8 - BUCKET_SHIFT;
-        var buckets = {};
-        for (var i = 0; i < pixels.length; i += 4 * SAMPLE_STEP) {
+        const pixels = ctx.getImageData(0, 0, width, height).data;
+        const levels = 8 - BUCKET_SHIFT;
+        const buckets = {};
+        for (let i = 0; i < pixels.length; i += 4 * SAMPLE_STEP) {
             if (pixels[i + 3] < 125) continue;
-            var r = pixels[i],
-                g = pixels[i + 1],
-                b = pixels[i + 2];
+            const r = pixels[i];
+            const g = pixels[i + 1];
+            const b = pixels[i + 2];
             if (r > 250 && g > 250 && b > 250) continue;
-            var key =
+            const key =
                 ((r >> BUCKET_SHIFT) << (2 * levels)) |
                 ((g >> BUCKET_SHIFT) << levels) |
                 (b >> BUCKET_SHIFT);
-            var bucket = buckets[key];
+            let bucket = buckets[key];
             if (!bucket) bucket = buckets[key] = [0, 0, 0, 0];
             bucket[0] += 1;
             bucket[1] += r;
             bucket[2] += g;
             bucket[3] += b;
         }
-        var top = Object.keys(buckets)
+        const top = Object.keys(buckets)
             .map((key) => buckets[key])
             .sort((a, b) => b[0] - a[0])
             .slice(0, TOP_BUCKETS);
         if (top.length < 2) return null;
-        var vibrant = null;
-        var lightCount = 0;
-        for (var j = 0; j < top.length; j++) {
-            var candidate = new Color("srgb", [
+        let vibrant = null;
+        let lightCount = 0;
+        for (let j = 0; j < top.length; j++) {
+            const candidate = new Color("srgb", [
                 top[j][1] / top[j][0] / 255,
                 top[j][2] / top[j][0] / 255,
                 top[j][3] / top[j][0] / 255,
@@ -63,7 +65,7 @@
 
     function applyWindowColor(vibrant) {
         if (!(vibrant.coords[1] >= MIN_SATURATION)) return;
-        var aero = new Color("hsl", [
+        const aero = new Color("hsl", [
             vibrant.coords[0],
             clamp(vibrant.coords[1], 25, 60),
             clamp(vibrant.coords[2], 42, 58),
@@ -74,14 +76,14 @@
         );
     }
 
-    function applyAccent(image, attempt) {
+    function applyAccent(image, attempt = 0) {
         if (typeof Color === "undefined") return;
         try {
             if (!image.complete || image.naturalWidth === 0) {
                 retry(image, attempt);
                 return;
             }
-            var vibrant = dominantVibrant(image);
+            const vibrant = dominantVibrant(image);
             if (!vibrant) {
                 retry(image, attempt);
                 return;
@@ -102,8 +104,8 @@
     }
 
     function loadAvatarImage(userId, hash) {
-        var ext = hash.startsWith("a_") ? "gif" : "png";
-        var image = new Image();
+        const ext = hash.startsWith("a_") ? "gif" : "png";
+        const image = new Image();
         image.crossOrigin = "anonymous";
         image.addEventListener("load", () => {
             applyAccent(image, 0);
@@ -111,7 +113,8 @@
         image.src = `https://cdn.discordapp.com/avatars/${userId}/${hash}.${ext}?size=256`;
     }
 
-    function init() {
+    function fetchAvatarAccent() {
+        if (currentMode !== 1) return;
         fetch("/api/discord-user")
             .then((res) => res.json())
             .then((data) => {
@@ -129,5 +132,25 @@
             .catch(() => {});
     }
 
-    init();
+    function extractWallpaperAccent(wallpaperName) {
+        if (currentMode !== 2) return;
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.addEventListener("load", () => {
+            applyAccent(image, 0);
+        });
+        image.src = `assets/images/wallpapers/${wallpaperName}`;
+    }
+
+    function setMode(mode) {
+        currentMode = mode;
+        if (mode === 1) {
+            fetchAvatarAccent();
+        }
+    }
+
+    window.applyAccent = applyAccent;
+    window.extractWallpaperAccent = extractWallpaperAccent;
+    window.fetchAvatarAccent = fetchAvatarAccent;
+    window.setAccentMode = setMode;
 })();
