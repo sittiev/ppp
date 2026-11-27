@@ -115,15 +115,6 @@
 					>
 						<p class="np-empty">carregando…</p>
 					</div>
-					<div id="np-yt-wrap" hidden>
-						<iframe id="np-yt"
-						        title="YouTube player"
-						        width="1"
-						        height="1"
-						        allow="autoplay"
-						></iframe>
-					</div>
-					<audio id="np-audio" preload="auto" hidden></audio>
 				</fieldset>
 
 				<fieldset class="apps-box">
@@ -986,6 +977,18 @@
 				</fieldset>
 			</div>
 		</dialog>
+
+		<div id="np-audio-host" hidden>
+			<div id="np-yt-wrap" hidden>
+				<iframe id="np-yt"
+				        title="YouTube player"
+				        width="1"
+				        height="1"
+				        allow="autoplay"
+				></iframe>
+			</div>
+			<audio id="np-audio" preload="auto" hidden></audio>
+		</div>
 
 		<script src="https://cdn.jsdelivr.net/npm/danmaku@2.0.10/dist/danmaku.min.js"></script>
 		<script src="assets/player.js?v=__V__" defer></script>
