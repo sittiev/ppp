@@ -6,5 +6,16 @@ opencode.json
 AGENTS.md
 public/styles.css
 
+# config local de ferramentas de agente
+.crushrc
+.crush/
+.omp/
+.opencode/
+
 # Playwright MCP screenshots
 .playwright-mcp/
+
+# parity harness
+parity/assets/
+test-results/
+playwright-report/

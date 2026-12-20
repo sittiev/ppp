@@ -9,6 +9,8 @@ const excludedDirs = new Set([
     ".git",
     "dist",
     ".playwright-mcp",
+    "test-results",
+    "playwright-report",
 ]);
 
 export function getBuildInfo() {

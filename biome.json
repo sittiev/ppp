@@ -6,7 +6,12 @@
         "useIgnoreFile": true
     },
     "files": {
-        "ignoreUnknown": false
+        "ignoreUnknown": false,
+        "includes": [
+            "**",
+            "!public/paint/**",
+            "!public/assets/vendor/**"
+        ]
     },
     "formatter": {
         "enabled": true,

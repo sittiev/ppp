@@ -60,4 +60,27 @@
     }
 
     init();
+
+    var visitorsEl = document.getElementById("visitors");
+    var avatarWrap = document.querySelector(".avatar-wrap");
+
+    if (visitorsEl && avatarWrap) {
+        var hideTimer = null;
+
+        function showVisitors() {
+            clearTimeout(hideTimer);
+            visitorsEl.classList.remove("is-hidden");
+        }
+
+        function armHideVisitors() {
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => {
+                visitorsEl.classList.add("is-hidden");
+            }, 5000);
+        }
+
+        avatarWrap.addEventListener("mouseenter", showVisitors);
+        avatarWrap.addEventListener("mouseleave", armHideVisitors);
+        armHideVisitors();
+    }
 })();

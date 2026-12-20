@@ -1,9 +1,12 @@
 (() => {
-    var topZ = 2000;
+    var topZ = 8000;
 
     function bringToFront(dialog) {
-        topZ += 1;
-        dialog.style.zIndex = String(topZ);
+        if (dialog.tagName === "MAIN") dialog.style.zIndex = "";
+        else {
+            topZ += 1;
+            dialog.style.zIndex = String(topZ);
+        }
         document.querySelectorAll(".window.active").forEach((win) => {
             win.classList.remove("active");
         });
@@ -87,7 +90,17 @@
 
     function openWindow(dialog) {
         if (!dialog) return;
-        if (!dialog.open) dialog.show();
+        var invoker = document.activeElement;
+        if (!dialog.open) {
+            dialog.show();
+            dialog.addEventListener(
+                "close",
+                () => {
+                    if (document.contains(invoker)) invoker.focus();
+                },
+                { once: true },
+            );
+        }
         centerWindow(dialog);
         bringToFront(dialog);
         dialog.focus();
@@ -174,7 +187,7 @@
         if (maximizeButton)
             maximizeButton.addEventListener("click", toggleMaximize);
         if (closeButton)
-            closeButton.addEventListener("click", () => hideToDock(false));
+            closeButton.addEventListener("click", () => hideToDock(true));
         if (dockItem) dockItem.addEventListener("click", restoreWindow);
         window.showMainWindow = restoreWindow;
     }
@@ -221,6 +234,23 @@
             document
                 .querySelectorAll("dialog.window[open]")
                 .forEach(clampWindow);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape" || event.defaultPrevented) return;
+            if (document.querySelector("dialog[open]:modal")) return;
+            var top = null;
+            document
+                .querySelectorAll("dialog.window[open]")
+                .forEach((dialog) => {
+                    if (
+                        !top ||
+                        Number(dialog.style.zIndex) > Number(top.style.zIndex)
+                    )
+                        top = dialog;
+                });
+            if (top)
+                top.dispatchEvent(new Event("cancel", { cancelable: true }));
         });
     });
 })();

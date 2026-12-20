@@ -9,11 +9,14 @@
         "prepare": "husky",
         "build:css": "sass public/styles.scss public/styles.css --style=compressed --no-source-map",
         "watch:css": "sass --watch public/styles.scss public/styles.css --style=compressed --no-source-map",
-        "lint": "biome check src/ public/",
+        "lint": "biome check src/ public/ parity/ e2e/",
         "lint:fix": "biome check --write src/ public/",
+        "parity": "sass public/styles.scss public/styles.css --style=compressed --no-source-map && playwright test -c parity/playwright.config.mjs",
         "format": "biome format --write src/ public/",
         "format:html": "cat public/index.html | superhtml fmt --stdin --syntax-only > public/index.html",
-        "check": "biome check src/ public/ && superhtml check --syntax-only public/index.html"
+        "check": "biome check src/ public/ && superhtml check --syntax-only public/index.html",
+        "e2e": "playwright test -c e2e/playwright.config.mjs",
+        "parity:coverage": "node parity/coverage.mjs"
     },
     "dependencies": {
         "@hono/node-server": "^2.1.1",
@@ -23,6 +26,7 @@
     },
     "devDependencies": {
         "@biomejs/biome": "^2.5.13",
+        "@playwright/test": "^1.66.0",
         "husky": "^9.1.7",
         "sass": "^1.104.1"
     }

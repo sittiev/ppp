@@ -8,6 +8,7 @@
     var elapsed = 0;
     var duration = 0;
     var muted = true;
+    var soundUnlocked = false;
 
     function fmt(ms) {
         var s = Math.floor(ms / 1000);
@@ -24,9 +25,11 @@
     function renderBar() {
         var pct = duration > 0 ? (elapsed / duration) * 100 : 0;
         var outer = document.getElementById("np-progress");
+        var bar = document.getElementById("np-progress-bar");
         if (outer) {
-            outer.value = String(Math.round(pct));
-            outer.setAttribute("aria-valuenow", String(Math.round(pct)));
+            var label = String(Math.round(pct));
+            if (bar) bar.style.width = `${label}%`;
+            outer.setAttribute("aria-valuenow", label);
         }
     }
 
@@ -53,27 +56,50 @@
         }, 1000);
     }
 
-    function youtubeEmbedUrl(videoId, startSecs, isMuted) {
+    function youtubeEmbedUrl(videoId, startSecs) {
         return (
             "https://www.youtube.com/embed/" +
             encodeURIComponent(videoId) +
-            "?autoplay=1&rel=0&start=" +
+            "?autoplay=1&rel=0&enablejsapi=1&start=" +
             Math.max(0, Math.floor(startSecs || 0)) +
             "&mute=" +
-            (isMuted ? "1" : "0")
+            (muted ? "1" : "0") +
+            "&origin=" +
+            encodeURIComponent(window.location.origin)
         );
+    }
+
+    function sendYtCommand(func) {
+        var yt = document.getElementById("np-yt");
+        if (!yt?.contentWindow || !yt.src) return false;
+        yt.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: func, args: [] }),
+            "https://www.youtube.com",
+        );
+        return true;
+    }
+
+    function ytPlay(videoId, startSecs) {
+        var yt = document.getElementById("np-yt");
+        if (yt) yt.src = youtubeEmbedUrl(videoId, startSecs);
+    }
+
+    function ytStop() {
+        var yt = document.getElementById("np-yt");
+        if (yt) yt.removeAttribute("src");
+    }
+
+    function ytSetMuted(isMuted) {
+        sendYtCommand(isMuted ? "mute" : "unMute");
     }
 
     function stopMedia() {
         var audio = document.getElementById("np-audio");
-        var ytWrap = document.getElementById("np-yt-wrap");
-        var yt = document.getElementById("np-yt");
         if (audio) {
             audio.pause();
             audio.removeAttribute("src");
         }
-        if (yt) yt.removeAttribute("src");
-        if (ytWrap) ytWrap.hidden = true;
+        ytStop();
         pendingYoutubeId = "";
         clearInterval(progressTimer);
     }
@@ -92,10 +118,14 @@
         return current.dataset.trackKey === incoming;
     }
 
+    function isEmptyResponse(html) {
+        if (typeof html !== "string") return false;
+        if (!html.includes('class="np-empty"')) return false;
+        return Boolean(document.querySelector(".np-empty .np-dots"));
+    }
+
     function playYoutube(videoId, dur, elapsedMs) {
         var audio = document.getElementById("np-audio");
-        var ytWrap = document.getElementById("np-yt-wrap");
-        var yt = document.getElementById("np-yt");
         if (audio) {
             audio.pause();
             audio.removeAttribute("src");
@@ -103,19 +133,14 @@
         lastVideoId = videoId;
         lastPreview = "";
         pendingYoutubeId = "";
-        if (yt) {
-            yt.src = youtubeEmbedUrl(videoId, elapsedMs / 1000, muted);
-            if (ytWrap) ytWrap.hidden = true;
-        }
+        ytPlay(videoId, elapsedMs / 1000);
         startProgress(dur, elapsedMs);
     }
 
     function playPreview(preview, dur, elapsedMs, handoffVideoId) {
         var audio = document.getElementById("np-audio");
-        var ytWrap = document.getElementById("np-yt-wrap");
-        var yt = document.getElementById("np-yt");
-        if (yt) yt.removeAttribute("src");
-        if (ytWrap) ytWrap.hidden = true;
+        ytStop();
+        lastVideoId = "";
         lastPreview = preview;
         pendingYoutubeId = handoffVideoId || "";
         if (elapsedMs >= PREVIEW_LIMIT_MS) {
@@ -131,8 +156,9 @@
             elapsed = PREVIEW_LIMIT_MS;
             duration = dur;
             var outer = document.getElementById("np-progress");
+            var bar = document.getElementById("np-progress-bar");
             if (outer) {
-                outer.value = "100";
+                if (bar) bar.style.width = "100%";
                 outer.setAttribute("aria-valuenow", "100");
             }
             setText("np-elapsed", fmt(PREVIEW_LIMIT_MS));
@@ -141,14 +167,16 @@
         }
         if (!audio) return;
         audio.muted = muted;
-        var npVolume = document.getElementById("np-volume");
-        if (npVolume) audio.volume = Number(npVolume.value) / 100;
         audio.src = preview;
         try {
             audio.currentTime = elapsedMs / 1000;
         } catch (_e) {}
         audio.play().catch(() => {});
         startProgress(dur, elapsedMs);
+    }
+
+    function init() {
+        updatePlayer();
     }
 
     function updatePlayer() {
@@ -160,7 +188,6 @@
             lastPreview = "";
             lastVideoId = "";
             stopMedia();
-            updateNpMuteButton();
             return;
         }
 
@@ -172,20 +199,17 @@
         if (progressWrap) progressWrap.hidden = false;
 
         if (preview && elapsedMs < PREVIEW_LIMIT_MS) {
-            updateNpMuteButton();
             if (preview !== lastPreview)
                 playPreview(preview, dur, elapsedMs, videoId);
             return;
         }
 
         if (videoId) {
-            updateNpMuteButton();
             if (videoId !== lastVideoId) playYoutube(videoId, dur, elapsedMs);
             return;
         }
 
         if (preview) {
-            updateNpMuteButton();
             if (preview !== lastPreview)
                 playPreview(preview, dur, elapsedMs, "");
             return;
@@ -195,30 +219,6 @@
         lastVideoId = "";
         stopMedia();
         if (progressWrap) progressWrap.hidden = true;
-        updateNpMuteButton();
-    }
-
-    function updateNpMuteButton() {
-        var btn = document.getElementById("np-mute");
-        if (!btn) return;
-        var onIcon = btn.querySelector(".np-icon-volume");
-        var offIcon = btn.querySelector(".np-icon-muted");
-        if (onIcon) onIcon.hidden = muted;
-        if (offIcon) offIcon.hidden = !muted;
-        btn.setAttribute("aria-label", muted ? "Ativar som" : "Silenciar");
-        btn.setAttribute("aria-pressed", String(muted));
-        btn.classList.toggle("is-active", !muted);
-    }
-
-    function toggleSound() {
-        muted = !muted;
-        var audio = document.getElementById("np-audio");
-        var yt = document.getElementById("np-yt");
-        if (audio) audio.muted = muted;
-        if (yt?.src && lastVideoId) {
-            yt.src = youtubeEmbedUrl(lastVideoId, elapsed / 1000, muted);
-        }
-        updateNpMuteButton();
     }
 
     function updateClock() {
@@ -243,29 +243,41 @@
             `${location + date} · ${time}`;
     }
 
-    document.addEventListener("input", (event) => {
-        if (event.target?.id !== "np-volume") return;
-        var audio = document.getElementById("np-audio");
-        if (!audio) return;
-        audio.volume = Number(event.target.value) / 100;
-        if (audio.muted && Number(event.target.value) > 0) {
-            muted = false;
-            audio.muted = false;
-            updateNpMuteButton();
-        }
-    });
-
     window.updatePlayer = updatePlayer;
-    window.toggleNpSound = toggleSound;
-
     var npBody = document.getElementById("np-body");
     if (npBody)
         npBody.addEventListener("htmx:beforeSwap", (evt) => {
             var detail = evt.detail || {};
-            if (isSameTrackResponse(detail.serverResponse))
+            if (
+                isSameTrackResponse(detail.serverResponse) ||
+                isEmptyResponse(detail.serverResponse)
+            )
                 evt.preventDefault();
         });
 
+    function initAudioUnlock() {
+        document.addEventListener("pointerdown", unlockAudioOnce, {
+            once: true,
+        });
+        document.addEventListener("keydown", unlockAudioOnce, { once: true });
+    }
+
+    function unlockAudioOnce() {
+        if (soundUnlocked) return;
+        soundUnlocked = true;
+        muted = false;
+        var audio = document.getElementById("np-audio");
+        if (audio) audio.muted = false;
+        ytSetMuted(false);
+        if (lastVideoId) {
+            var yt = document.getElementById("np-yt");
+            if (yt?.src) yt.src = youtubeEmbedUrl(lastVideoId, elapsed / 1000);
+        }
+        if (audio?.getAttribute("src")) audio.play().catch(() => {});
+    }
+
     updateClock();
     setInterval(updateClock, 1000);
+    init();
+    initAudioUnlock();
 })();

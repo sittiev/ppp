@@ -4,12 +4,6 @@
     var REPEAT_DELAY = 400;
     var REPEAT_RATE = 60;
 
-    function smooth() {
-        return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto"
-            : "smooth";
-    }
-
     function refresh(state) {
         var box = state.box;
         var max = box.scrollHeight - box.clientHeight;
@@ -65,16 +59,16 @@
             var page = box.clientHeight - LINE;
             if (evt.key === "ArrowUp") {
                 evt.preventDefault();
-                box.scrollBy({ top: -LINE, behavior: smooth() });
+                box.scrollBy({ top: -LINE });
             } else if (evt.key === "ArrowDown") {
                 evt.preventDefault();
-                box.scrollBy({ top: LINE, behavior: smooth() });
+                box.scrollBy({ top: LINE });
             } else if (evt.key === "PageUp") {
                 evt.preventDefault();
-                box.scrollBy({ top: -page, behavior: smooth() });
+                box.scrollBy({ top: -page });
             } else if (evt.key === "PageDown") {
                 evt.preventDefault();
-                box.scrollBy({ top: page, behavior: smooth() });
+                box.scrollBy({ top: page });
             } else if (evt.key === "Home") {
                 evt.preventDefault();
                 box.scrollTop = 0;
@@ -89,7 +83,7 @@
         var delay = null;
         var repeat = null;
         function step() {
-            box.scrollBy({ top: dir * LINE, behavior: smooth() });
+            box.scrollBy({ top: dir * LINE });
         }
         function stop() {
             clearTimeout(delay);
@@ -127,7 +121,7 @@
         bar.className = "vsb-bar";
         bar.innerHTML =
             '<button class="vsb-btn vsb-up" type="button" tabindex="-1" aria-label="Rolar para cima"></button>' +
-            '<div class="vsb-rail"><div class="vsb-thumb" role="scrollbar" tabindex="0"></div></div>' +
+            '<div class="vsb-rail"><div class="vsb-thumb" role="scrollbar" tabindex="0"><span class="vsb-grip" aria-hidden="true"></span></div></div>' +
             '<button class="vsb-btn vsb-down" type="button" tabindex="-1" aria-label="Rolar para baixo"></button>';
         wrap.appendChild(bar);
 
@@ -167,7 +161,6 @@
             var page = box.clientHeight - LINE;
             box.scrollBy({
                 top: evt.clientY < edge ? -page : page,
-                behavior: smooth(),
             });
         });
 

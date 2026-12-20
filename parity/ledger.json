@@ -1,0 +1,112 @@
+{
+    "rows": [
+        {
+            "component": "button",
+            "part": "root",
+            "state": "normal",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "box 75x23",
+            "tolerance": "0px",
+            "status": "pass"
+        },
+        {
+            "component": "button",
+            "part": "root",
+            "state": "normal",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "radius 3px",
+            "tolerance": "0px",
+            "status": "pass"
+        },
+        {
+            "component": "button",
+            "part": "gradient",
+            "state": "normal",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "hard stop 45%",
+            "tolerance": "0",
+            "status": "conflict",
+            "note": "45% no 7.css; 50% na ref secundária; confirmar no sprite G1"
+        },
+        {
+            "component": "checkbox",
+            "part": "box",
+            "state": "unchecked",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "14x14",
+            "tolerance": "0px",
+            "status": "conflict",
+            "note": "14x14 no 7.css; 17x17 (glifo 13) no UX Guide"
+        },
+        {
+            "component": "window",
+            "part": "frame",
+            "state": "glass",
+            "viewport": "1280x800@1",
+            "oracle": "none",
+            "assertion": "blur composição DWM",
+            "tolerance": "n/a",
+            "status": "unverifiable",
+            "note": "backdrop-filter não amostra desktop; WebKit 245510"
+        },
+        {
+            "component": "text",
+            "part": "glyph",
+            "state": "all",
+            "viewport": "1280x800@1",
+            "oracle": "none",
+            "assertion": "ClearType",
+            "tolerance": "n/a",
+            "status": "unverifiable",
+            "note": "rasterizador do browser não reproduz ClearType"
+        },
+        {
+            "component": "title-bar-text",
+            "part": "label",
+            "state": "normal",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "font 9pt/15px, #000, 8x glow 10px #fff",
+            "tolerance": "0px",
+            "status": "pass",
+            "note": "extraído do 7.css 0.21.1 e replicado em .dock-label"
+        },
+        {
+            "component": "aero-dock",
+            "part": "label",
+            "state": "normal",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "igual a .title-bar-text do 7.css",
+            "tolerance": "0px",
+            "status": "pass",
+            "note": "parity/spec/dock.spec.mjs"
+        },
+        {
+            "component": "aero-dock",
+            "part": "item-focus",
+            "state": "focus-visible",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "anel inset 0 0 0 2px accent (override do site) + outline 1px dotted #000 offset -4px",
+            "tolerance": "0px",
+            "status": "pass",
+            "note": "parity/spec/dock.spec.mjs compara com button do fixture"
+        },
+        {
+            "component": "window",
+            "part": "glass-blur",
+            "state": "glass",
+            "viewport": "1280x800@1",
+            "oracle": "O3",
+            "assertion": "7.css blur(4px) vs sigma 3px do DWM",
+            "tolerance": "n/a",
+            "status": "conflict",
+            "note": "token system.glassSigma = 3px; 7.css 0.21.1 usa 4px"
+        }
+    ]
+}

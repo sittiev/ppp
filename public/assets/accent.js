@@ -114,7 +114,6 @@
     }
 
     function fetchAvatarAccent() {
-        if (currentMode !== 1) return;
         fetch("/api/discord-user")
             .then((res) => res.json())
             .then((data) => {
@@ -144,9 +143,6 @@
 
     function setMode(mode) {
         currentMode = mode;
-        if (mode === 1) {
-            fetchAvatarAccent();
-        }
     }
 
     window.applyAccent = applyAccent;

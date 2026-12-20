@@ -5,17 +5,17 @@
 		<meta name="viewport"
 		      content="width=device-width, initial-scale=1, viewport-fit=cover"
 		>
-		<title>C:/</title>
+		<title>ㅤ</title>
 		<meta name="description" content="rafael">
 		<meta name="color-scheme" content="light">
 		<meta name="theme-color" content="#9a9a9a">
-		<link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'></svg>">
 		<meta name="app-version" content="__V__">
 
 		<link rel="preconnect" href="https://unpkg.com" crossorigin>
 		<link rel="preconnect" href="https://colorjs.io" crossorigin>
 		<link rel="preconnect" href="https://cdn.discordapp.com" crossorigin>
-		<link rel="stylesheet" href="https://unpkg.com/7.css">
+		<link rel="stylesheet" href="https://unpkg.com/7.css@0.21.1/dist/7.css">
 		<link rel="stylesheet" href="styles.css?v=__V__">
 		<script src="https://unpkg.com/htmx.org@2.0.4"></script>
 		<script src="https://colorjs.io/dist/color.global.js"
@@ -23,9 +23,74 @@
 		></script>
 	</head>
 	<body>
+	<div id="window-blur" aria-hidden="true"></div>
+		<nav class="orb-menu" id="orb-menu" aria-label="Menu rápido">
+			<button type="button"
+			        class="orb-toggle"
+			        id="orb-toggle"
+			        aria-expanded="false"
+			        aria-controls="orb-panel"
+			>
+				<span class="orb-bars" aria-hidden="true">
+					<span></span><span></span><span></span>
+				</span>
+				<span class="visually-hidden" id="orb-toggle-label">Abrir menu</span>
+			</button>
+			<div class="orb-panel" id="orb-panel" hidden>
+				<ul class="orb-list">
+					<li>
+						<a class="orb-item"
+						   href="https://instagram.com/sxraphael"
+						   target="_blank"
+						   rel="noopener noreferrer"
+						>
+							<svg class="orb-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><defs><linearGradient id="orb-ig-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b98c"/><stop offset=".5" stop-color="#8f6d49"/><stop offset="1" stop-color="#4c3523"/></linearGradient><linearGradient id="orb-ig-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c3a0"/></linearGradient></defs><rect width="18" height="18" rx="4" fill="url(#orb-ig-bg)"/><path d="M5.4 4.8 5.8 3.6h6.4l.4 1.2z" fill="#efe2cb"/><rect x="3.2" y="4.8" width="11.6" height="9.8" rx="1.6" fill="url(#orb-ig-body)"/><circle cx="9" cy="9.9" r="3.4" fill="#e9d9bc"/><circle cx="9" cy="9.9" r="2.35" fill="#5b4230"/><circle cx="9" cy="9.9" r="1.45" fill="#2c1f15"/><circle cx="9.95" cy="8.95" r=".5" fill="#fff" opacity=".75"/><circle cx="12.65" cy="6.5" r=".55" fill="#a5835a"/><rect x="4.8" y="6" width="2" height="1" rx=".3" fill="#8f6d49" opacity=".65"/></svg>
+							Instagram
+						</a>
+					</li>
+					<li>
+						<a class="orb-item"
+						   href="https://github.com/sittiev"
+						   target="_blank"
+						   rel="noopener noreferrer"
+						>
+							<svg class="orb-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+							GitHub
+						</a>
+					</li>
+					<li>
+						<button type="button" class="orb-item" id="orb-guestbook">
+							<img class="orb-icon" src="/assets/images/apps/guestbook.png" alt="" width="18" height="18">
+							Guestbook
+						</button>
+					</li>
+					<!-- games:start -->
+					<li>
+						<button type="button" class="orb-item" id="orb-games">
+							<img class="orb-icon" src="/assets/images/apps/games.png?v=__V__" alt="" width="18" height="18">
+							Jogos
+						</button>
+					</li>
+					<!-- games:end -->
+					<li>
+						<button type="button" class="orb-item" id="orb-theme">
+							<img class="orb-icon" src="/assets/images/apps/theme.png" alt="" width="18" height="18">
+							Personalizar
+						</button>
+					</li>
+					<li>
+						<button type="button" class="orb-item" id="orb-about">
+							<img class="orb-icon" src="/assets/images/apps/about.png" alt="" width="18" height="18">
+							Sobre
+						</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
 		<main id="conteudo"
 		      class="window active card-window"
 		      aria-label="Cartão de perfil de Rafael"
+		      hidden
 		>
 			<div class="title-bar">
 				<div class="title-bar-text">Rafael</div>
@@ -124,10 +189,12 @@
 							<img src="/assets/images/apps/guestbook.png" alt="" width="48" height="48" draggable="false">
 							<span>Guestbook</span>
 						</button>
+						<!-- games:start -->
 						<button class="desktop-app" id="games-open">
 							<img src="/assets/images/apps/games.png?v=__V__" alt="" width="48" height="48" draggable="false">
 							<span>Jogos</span>
 						</button>
+						<!-- games:end -->
 					</div>
 				</fieldset>
 			</div>
@@ -137,13 +204,13 @@
 			</div>
 		</main>
 
-		<div class="aero-dock" id="aero-dock" hidden>
+		<div class="aero-dock" id="aero-dock">
 			<button type="button"
 			        class="dock-item"
 			        id="dock-profile"
 			        aria-label="Restaurar janela do Rafael"
 			>
-				<img src="assets/images/apps/preferences-system-windows.png"
+				<img src="assets/images/system-users.png"
 				     alt=""
 				     aria-hidden="true"
 				     width="24"
@@ -153,13 +220,24 @@
 			</button>
 		</div>
 
-		<div class="w7-menu" id="desktop-menu" hidden>
-			<button type="button" id="desktop-show-window">Mostrar janela</button>
-			<button type="button" id="desktop-personalize">Personalizar</button>
-		</div>
+		<!-- biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: 7.css menu pattern -->
+		<ul role="menu" id="desktop-menu" hidden>
+			<!-- biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: 7.css menu pattern -->
+			<li role="menuitem" tabindex="-1">
+				<button type="button" id="desktop-personalize">
+					<img src="assets/images/apps/theme.png"
+					     alt=""
+					     width="16"
+					     height="16"
+					>
+					Personalizar
+				</button>
+			</li>
+		</ul>
 
 		<dialog id="update-dialog"
 		        class="window active"
+		        tabindex="-1"
 		        aria-labelledby="update-dialog-title"
 		>
 			<div class="title-bar">
@@ -193,6 +271,7 @@
 
 		<dialog id="uac-dialog"
 		        class="window active"
+		        tabindex="-1"
 		        aria-labelledby="uac-dialog-title"
 		>
 			<div class="title-bar">
@@ -283,6 +362,7 @@
 
 		<dialog id="guestbook-dialog"
 		        class="window active"
+		        tabindex="-1"
 		        aria-labelledby="guestbook-dialog-title"
 		>
 			<div class="title-bar">
@@ -324,44 +404,6 @@
 						></textarea>
 					</div>
 					<div class="gb-form-footer">
-						<div class="gb-emoji-wrap">
-							<button type="button"
-							        id="gb-emoji-btn"
-							        aria-haspopup="true"
-							        aria-expanded="false"
-							        aria-controls="gb-emoji-panel"
-							        title="Emoticons"
-							>
-								<img src="/assets/images/emoticons/smile.png"
-								     alt=""
-								     width="19"
-								     height="19"
-								     draggable="false"
-								>
-							</button>
-							<div class="window active gb-emoji-panel"
-							     id="gb-emoji-panel"
-							     hidden
-							>
-								<div class="title-bar">
-									<div class="title-bar-text">Emoticons</div>
-								</div>
-								<div class="window-body has-scrollbar" id="gb-emoji-scroll">
-									<fieldset>
-										<legend>Usados agora</legend>
-										<div class="gb-emoji-grid"
-										     id="gb-emoji-recent"
-										></div>
-									</fieldset>
-									<fieldset>
-										<legend>Fixos</legend>
-										<div class="gb-emoji-grid"
-										     id="gb-emoji-pinned"
-										></div>
-									</fieldset>
-								</div>
-							</div>
-						</div>
 						<span class="gb-error" id="gb-form-error"></span>
 						<button type="submit" id="gb-submit-btn" class="default">Enviar</button>
 					</div>
@@ -371,6 +413,7 @@
 
 		<dialog id="about-dialog"
 		        class="window active"
+		        tabindex="-1"
 		        aria-labelledby="about-dialog-title"
 		>
 			<div class="title-bar">
@@ -384,11 +427,6 @@
 			</div>
 			<div class="window-body has-space about-body">
 				<div class="about-scroll has-scrollbar" id="about-scroll">
-					<p class="about-lead">
-						Este site está sempre mudando. Volte sempre para ver o que
-						há de novo.
-					</p>
-
 					<fieldset class="about-block">
 						<legend>
 							<img src="assets/images/apps/sysinfo.png"
@@ -558,6 +596,7 @@
 
 		<dialog id="wmp-dialog"
 		        class="window active"
+		        tabindex="-1"
 		        aria-labelledby="wmp-dialog-title"
 		>
 			<div class="title-bar">
@@ -662,8 +701,10 @@
 			</div>
 		</dialog>
 
+		<!-- games:start -->
 		<dialog id="games-dialog"
 		        class="window active"
+		        tabindex="-1"
 		>
 			<div class="title-bar">
 				<span class="title-bar-text" style="flex:1"></span>
@@ -723,7 +764,8 @@
 						</summary>
 						<div class="w7-listview" id="games-list">
 							<button class="game-row"
-							        data-url="https://vel.gg"
+							        data-url="https://vel.gg" data-box="gfw" data-platforms="PC, Xbox 360, PS3, Web"
+							        data-trailer="OPTOVQFRggI"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/cod-black-ops.webp?v=__V__"
@@ -737,7 +779,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://wasmarcade.com/vice-city"
+							        data-url="https://wasmarcade.com/vice-city" data-box="ps2" data-platforms="PC, Android, Xbox, PS2"
+							        data-trailer="m8oQllwqw_I"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/gta-vice-city.webp?v=__V__"
@@ -751,7 +794,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://x8bitrain.github.io/webXash/"
+							        data-url="https://x8bitrain.github.io/webXash/" data-box="gfw" data-platforms="PC, Xbox, PS2"
+							        data-trailer="5Wavn29LMrs"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/half-life.webp?v=__V__"
@@ -765,7 +809,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://johnimril.github.io/diablo_web/"
+							        data-url="https://johnimril.github.io/diablo_web/" data-box="gfw" data-platforms="PC, Xbox, PS, Switch"
+							        data-trailer="o_Kr5i5F43U"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/diablo.webp?v=__V__"
@@ -779,7 +824,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://skate.aaddpp.lol/"
+							        data-url="https://skate.aaddpp.lol/" data-box="x360" data-platforms="PC, Xbox 360, PS3"
+							        data-trailer="xhWPSb0XBFU"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/skate-3.webp?v=__V__"
@@ -793,7 +839,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://shar-wasm.cjoseph.workers.dev/?skipmovie"
+							        data-url="https://shar-wasm.cjoseph.workers.dev/?skipmovie" data-box="ps2" data-platforms="PC, Xbox, PS2"
+							        data-trailer="D_fy9EDlBuw"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/simpsons-hit-and-run.webp?v=__V__"
@@ -807,7 +854,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://zombies.bitcoinsapi.com/"
+							        data-url="https://zombies.bitcoinsapi.com/" data-box="x360" data-platforms="PC, Xbox 360, PS3, Android, Web"
+							        data-trailer="YH_9GzaUW40"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/cod-black-ops-2.webp?v=__V__"
@@ -821,7 +869,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://bunnyhop.lol"
+							        data-url="https://bunnyhop.lol" data-box="gfw" data-platforms="PC"
+							        data-trailer="bvI62FUDpKA"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/counter-strike-source.webp?v=__V__"
@@ -835,7 +884,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://pes6.optijuegos.net/"
+							        data-url="https://pes6.optijuegos.net/" data-box="psp" data-platforms="PC, Xbox 360, PSP"
+							        data-trailer="pegMM2JzaiM"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/pes-6.webp?v=__V__"
@@ -849,7 +899,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://wasm.rip/files/peak/PEAK.html"
+							        data-url="https://wasm.rip/files/peak/PEAK.html" data-box="sw" data-platforms="PC, Android, Switch"
+							        data-trailer="D6io5XZWBHk"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/peak.webp?v=__V__"
@@ -863,7 +914,8 @@
 								</span>
 							</button>
 							<button class="game-row"
-							        data-url="https://wasm.rip/files/hcr/index.html"
+							        data-url="https://wasm.rip/files/hcr/index.html" data-box="gfw" data-platforms="Android"
+							        data-trailer="W7pSmmRePDA"
 							>
 								<span class="game-cover">
 									<img src="/assets/images/covers/hill-climb-racing.webp?v=__V__"
@@ -882,7 +934,15 @@
 						Nenhum jogo encontrado.
 					</p>
 				</div>
-				<dialog class="games-inspect" id="games-inspect">
+				<dialog class="games-inspect" id="games-inspect" tabindex="-1">
+					<div class="isp-video" id="isp-video" aria-hidden="true" hidden>
+						<iframe id="isp-video-frame"
+						        title="Vídeo de fundo do jogo"
+						        tabindex="-1"
+						        allow="autoplay; encrypted-media"
+						        referrerpolicy="strict-origin-when-cross-origin"
+						></iframe>
+					</div>
 					<div class="isp-stage" id="isp-stage">
 						<div class="isp-rot" id="isp-rot">
 							<div class="isp-case">
@@ -917,22 +977,28 @@
 						</div>
 					</div>
 					<div class="isp-hud">
-						<p class="isp-step" id="isp-step"></p>
 						<h2 class="isp-title" id="isp-title">Jogo</h2>
-						<p class="isp-origin" id="isp-origin"></p>
 						<div class="isp-actions">
-							<button class="isp-btn" id="isp-advance">Abrir caixa</button>
-							<button class="isp-btn is-primary" id="isp-play">Jogar</button>
-							<button class="isp-btn" id="isp-back">Fechar</button>
+							<button class="isp-btn" id="isp-play" type="button">
+								<svg class="isp-btn-icon"
+								     viewBox="0 0 18 18"
+								     aria-hidden="true"
+								     focusable="false"
+								>
+									<path d="M4.2 5.1c0-1.6 1-2.1 2.4-1.3l8.1 4.7c1.4.8 1.4 2.2 0 3l-8.1 4.7c-1.4.8-2.4.3-2.4-1.3z" />
+								</svg>
+								Jogar
+							</button>
 						</div>
-						<p class="isp-hint">Arraste para girar. Setas viram. Role para aproximar.</p>
 					</div>
 				</dialog>
 			</div>
 		</dialog>
+		<!-- games:end -->
 
 		<dialog id="theme-dialog"
 		        class="window active"
+		        tabindex="-1"
 		        aria-labelledby="theme-dialog-title"
 		>
 			<div class="title-bar">
@@ -952,7 +1018,7 @@
 						>
 						<label for="mode-avatar">
 							<span>Acompanhar o avatar do Discord</span>
-							<small>O acento das janelas segue a cor do avatar. O plano de fundo recebe o mesmo tom.</small>
+							<small>O acento das janelas segue a cor do avatar. Sem plano de fundo, a página fica branca.</small>
 						</label>
 					</div>
 					<div class="theme-mode-option">
@@ -963,14 +1029,14 @@
 						>
 						<label for="mode-wallpaper">
 							<span>Acompanhar o plano de fundo</span>
-							<small>O acento das janelas sai do wallpaper escolhido. O plano de fundo mantém as cores originais.</small>
+							<small>O acento das janelas sai da cor do plano de fundo escolhido. Sem plano de fundo, segue o avatar.</small>
 						</label>
 					</div>
 				</fieldset>
 				<fieldset class="theme-section">
 					<legend>Plano de fundo</legend>
 					<div id="theme-wallpaper-grid"
-					     class="theme-wallpaper-grid"
+					     class="theme-wallpaper-grid has-scrollbar"
 					     role="listbox"
 					     aria-label="Planos de fundo"
 					></div>
@@ -978,13 +1044,16 @@
 			</div>
 		</dialog>
 
-		<div id="np-audio-host" hidden>
-			<div id="np-yt-wrap" hidden>
+
+		<div id="np-audio-host">
+			<div id="np-yt-wrap">
 				<iframe id="np-yt"
 				        title="YouTube player"
-				        width="1"
-				        height="1"
+				        width="320"
+				        height="240"
 				        allow="autoplay"
+				        tabindex="-1"
+				        aria-hidden="true"
 				></iframe>
 			</div>
 			<audio id="np-audio" preload="auto" hidden></audio>
@@ -997,8 +1066,13 @@
 		<script src="assets/windows.js?v=__V__" defer></script>
 		<script src="assets/app.js?v=__V__" defer></script>
 		<script src="assets/theme.js?v=__V__" defer></script>
-		<script src="assets/gb-emoticons.js?v=__V__" defer></script>
 		<script src="assets/guestbook.js?v=__V__" defer></script>
 		<script src="assets/vista-scrollbar.js?v=__V__" defer></script>
-	</body>
+		<script src="assets/orb-menu.js?v=__V__" defer></script>
+		<!-- neocities:start -->
+		<script src="assets/neocities/config.js?v=__V__" defer></script>
+		<script src="assets/neocities/micro.js?v=__V__" defer></script>
+		<script src="assets/neocities/seasonal.js?v=__V__" defer></script>
+		<!-- neocities:end -->
+</body>
 </html>

@@ -1,28 +1,10 @@
 (() => {
     const STORAGE_KEY = "theme-settings";
-    const WALLPAPERS = [
-        "wallpaper-1.jpg",
-        "2.jpg",
-        "3.jpg",
-        "4.jpg",
-        "5.jpg",
-        "6.jpg",
-        "7.jpg",
-        "8.jpg",
-        "9.jpg",
-        "10.jpg",
-        "11.jpg",
-        "12.jpg",
-        "13.jpg",
-        "14.jpg",
-    ];
     const WALLPAPER_BASE = "assets/images/wallpapers/";
-    const AVATAR_TINT =
-        "linear-gradient(color-mix(in srgb, var(--window-accent) 75%, transparent), color-mix(in srgb, var(--window-accent) 75%, transparent))";
 
     let state = {
         mode: 1,
-        wallpaper: "wallpaper-1.jpg",
+        wallpaper: "",
     };
 
     function loadState() {
@@ -42,27 +24,26 @@
         }
     }
 
-    function applyWallpaper(wallpaper) {
-        document.documentElement.style.setProperty(
-            "--wallpaper-url",
-            `url("${WALLPAPER_BASE}${wallpaper}")`,
+    function applyWallpaper() {
+        const body = document.body;
+        if (!body) return;
+        if (!state.wallpaper) {
+            body.classList.remove("has-wallpaper");
+            body.style.removeProperty("--page-wallpaper");
+            return;
+        }
+        body.style.setProperty(
+            "--page-wallpaper",
+            `url("${WALLPAPER_BASE}${state.wallpaper}")`,
         );
-    }
-
-    function applyTint(mode) {
-        const root = document.documentElement.style;
-        root.setProperty("--wallpaper-tint", mode === 1 ? AVATAR_TINT : "none");
-        root.setProperty(
-            "--bg-blend-mode",
-            mode === 1 ? "hue, normal" : "normal",
-        );
+        body.classList.add("has-wallpaper");
     }
 
     function syncAccent() {
         if (typeof window.setAccentMode === "function") {
             window.setAccentMode(state.mode);
         }
-        if (state.mode === 1) {
+        if (state.mode === 1 || !state.wallpaper) {
             if (typeof window.fetchAvatarAccent === "function") {
                 window.fetchAvatarAccent();
             }
@@ -75,7 +56,6 @@
 
     function setMode(mode) {
         state.mode = mode;
-        applyTint(mode);
         syncAccent();
         saveState();
         syncControls();
@@ -83,27 +63,78 @@
 
     function setWallpaper(wallpaper) {
         state.wallpaper = wallpaper;
-        applyWallpaper(wallpaper);
+        applyWallpaper();
         if (state.mode === 2) syncAccent();
         saveState();
         syncControls();
     }
 
-    function renderWallpapers() {
+    async function fetchWallpapers() {
+        try {
+            const res = await fetch("/api/wallpapers");
+            if (!res.ok) return [];
+            const data = await res.json();
+            return Array.isArray(data.wallpapers) ? data.wallpapers : [];
+        } catch (error) {
+            console.warn("[theme] failed to load wallpapers", error);
+            return [];
+        }
+    }
+
+    function hideWallpaperSection() {
         const grid = document.getElementById("theme-wallpaper-grid");
-        if (!grid || grid.childElementCount) return;
-        WALLPAPERS.forEach((wallpaper) => {
-            const name = wallpaper.replace(/\.[^.]+$/, "");
+        const section = grid?.closest(".theme-section");
+        if (section) section.hidden = true;
+        const wallpaperMode = document.getElementById("mode-wallpaper");
+        if (wallpaperMode) {
+            wallpaperMode.checked = false;
+            wallpaperMode
+                .closest(".theme-mode-option")
+                ?.setAttribute("hidden", "");
+            const avatarMode = document.getElementById("mode-avatar");
+            if (avatarMode) avatarMode.checked = true;
+        }
+        if (state.mode === 2) setMode(1);
+        if (state.wallpaper) setWallpaper("");
+    }
+
+    function renderWallpapers(wallpapers) {
+        const grid = document.getElementById("theme-wallpaper-grid");
+        if (!grid || !wallpapers.length) return;
+        if (grid.childElementCount) return;
+        const none = document.createElement("button");
+        none.type = "button";
+        none.className = "theme-wallpaper-item theme-wallpaper-none";
+        none.dataset.wallpaper = "";
+        none.setAttribute("role", "option");
+        none.setAttribute("aria-label", "Sem plano de fundo");
+        none.innerHTML = '<span class="theme-wallpaper-none-mark"></span>';
+        none.addEventListener("click", () => setWallpaper(""));
+        grid.appendChild(none);
+        wallpapers.forEach((wallpaper, index) => {
             const item = document.createElement("button");
             item.type = "button";
             item.className = "theme-wallpaper-item";
             item.dataset.wallpaper = wallpaper;
             item.setAttribute("role", "option");
-            item.setAttribute("aria-label", name);
-            item.innerHTML = `<img src="${WALLPAPER_BASE}${wallpaper}" alt="" loading="lazy" draggable="false"><span class="theme-wallpaper-name">${name}</span>`;
+            item.setAttribute("aria-label", `Plano de fundo ${index + 1}`);
+            item.innerHTML = `<img src="${WALLPAPER_BASE}${wallpaper}" alt="" loading="lazy" draggable="false">`;
             item.addEventListener("click", () => setWallpaper(wallpaper));
             grid.appendChild(item);
         });
+    }
+
+    async function loadWallpapers() {
+        const wallpapers = await fetchWallpapers();
+        if (!wallpapers.length) {
+            hideWallpaperSection();
+            return;
+        }
+        if (state.wallpaper && !wallpapers.includes(state.wallpaper)) {
+            setWallpaper("");
+        }
+        renderWallpapers(wallpapers);
+        syncControls();
     }
 
     function syncControls() {
@@ -162,7 +193,6 @@
     function bindDesktopMenu() {
         const menu = document.getElementById("desktop-menu");
         const personalize = document.getElementById("desktop-personalize");
-        const showWindow = document.getElementById("desktop-show-window");
         if (!menu || !personalize) return;
 
         function hideMenu() {
@@ -192,11 +222,11 @@
         document.addEventListener("scroll", hideMenu, true);
         window.addEventListener("resize", hideMenu);
         menu.addEventListener("click", (event) => {
-            if (!event.target.closest("button")) return;
+            if (!event.target.closest("a, button")) return;
+            event.preventDefault();
             hideMenu();
         });
         personalize.addEventListener("click", openThemeDialog);
-        showWindow?.addEventListener("click", () => window.showMainWindow?.());
     }
 
     function bindKeyboard() {
@@ -207,20 +237,14 @@
                 menu.hidden = true;
                 return;
             }
-            const dialog = document.getElementById("theme-dialog");
-            if (dialog?.open) {
-                event.preventDefault();
-                closeDialog(dialog);
-            }
         });
     }
 
     function init() {
         loadState();
-        applyWallpaper(state.wallpaper);
-        applyTint(state.mode);
+        applyWallpaper();
         syncAccent();
-        renderWallpapers();
+        loadWallpapers();
         syncControls();
         bindDialog();
         bindDesktopMenu();

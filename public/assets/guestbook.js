@@ -1,20 +1,12 @@
 (() => {
     var POLL_MS = 30000;
     var LOOP_MS = 8000;
-    var RECENT_KEY = "gb-recent-emoticons";
-    var RECENT_MAX = 11;
-    var EMOTICON_BASE = "/assets/images/emoticons/";
-
     var dialog = document.getElementById("guestbook-dialog");
     var overlay = document.getElementById("gb-danmaku-overlay");
     var messages = document.getElementById("gb-messages");
     var form = document.getElementById("guestbook-form");
     var closeBtn = document.getElementById("gb-dialog-close");
-    var emojiBtn = document.getElementById("gb-emoji-btn");
-    var emojiPanel = document.getElementById("gb-emoji-panel");
-    var emojiRecent = document.getElementById("gb-emoji-recent");
-    var emojiPinned = document.getElementById("gb-emoji-pinned");
-    var textarea = document.getElementById("gb-message");
+    var card = document.querySelector("main.card-window");
 
     if (!dialog || !overlay || !messages || !form) return;
 
@@ -24,75 +16,12 @@
     var knownIds = {};
     var danmakuPool = [];
 
-    function escapeRegExp(text) {
-        return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    function isCardOpen() {
+        return !!card && !card.hidden;
     }
 
-    var emoticonMap =
-        typeof window.GB_EMOTICONS === "object" && window.GB_EMOTICONS
-            ? window.GB_EMOTICONS
-            : {};
-    var pinnedAliases = Array.isArray(window.GB_PINNED_EMOTICONS)
-        ? window.GB_PINNED_EMOTICONS
-        : [];
-    var emoticonLookup = {};
-    var emoticonPattern = null;
-
-    (function buildEmoticons() {
-        var aliases = Object.keys(emoticonMap);
-        if (!aliases.length) return;
-        for (var i = 0; i < aliases.length; i++) {
-            emoticonLookup[aliases[i]] = emoticonMap[aliases[i]];
-            var lower = aliases[i].toLowerCase();
-            if (!emoticonLookup[lower])
-                emoticonLookup[lower] = emoticonMap[aliases[i]];
-        }
-        var keys = Object.keys(emoticonLookup).sort(
-            (a, b) => b.length - a.length,
-        );
-        emoticonPattern = new RegExp(keys.map(escapeRegExp).join("|"), "g");
-    })();
-
-    function emoticonImg(alias, file) {
-        var img = document.createElement("img");
-        img.className = "gb-emoji";
-        img.src = EMOTICON_BASE + file;
-        img.alt = alias;
-        img.width = 19;
-        img.height = 19;
-        img.loading = "lazy";
-        img.draggable = false;
-        return img;
-    }
-
-    function appendEmoticons(parent, text) {
-        if (!emoticonPattern) {
-            parent.textContent = text;
-            return;
-        }
-        emoticonPattern.lastIndex = 0;
-        var last = 0;
-        var match = emoticonPattern.exec(text);
-        while (match !== null) {
-            if (match.index > last) {
-                parent.appendChild(
-                    document.createTextNode(text.slice(last, match.index)),
-                );
-            }
-            var file =
-                emoticonLookup[match[0]] ||
-                emoticonLookup[match[0].toLowerCase()];
-            if (file) {
-                parent.appendChild(emoticonImg(match[0], file));
-            } else {
-                parent.appendChild(document.createTextNode(match[0]));
-            }
-            last = match.index + match[0].length;
-            match = emoticonPattern.exec(text);
-        }
-        if (last < text.length) {
-            parent.appendChild(document.createTextNode(text.slice(last)));
-        }
+    function syncDanmakuVisibility() {
+        overlay.classList.toggle("is-muted", isCardOpen());
     }
 
     function addToPool(author, text) {
@@ -105,12 +34,12 @@
         var who = document.createElement("strong");
         who.textContent = `${author}: `;
         line.appendChild(who);
-        appendEmoticons(line, text);
+        line.appendChild(document.createTextNode(text));
         return line;
     }
 
     function emitToDanmaku(author, text) {
-        if (!danmaku) return;
+        if (!danmaku || isCardOpen()) return;
         try {
             danmaku.emit({
                 render: () => liveMessage(author, text),
@@ -175,20 +104,14 @@
 
         var text = document.createElement("p");
         text.className = "gb-msg-text";
-        appendEmoticons(text, entry.message);
+        text.textContent = entry.message;
 
         wrap.appendChild(header);
         wrap.appendChild(text);
         return wrap;
     }
 
-    function restoreAliases(root) {
-        var imgs = root.querySelectorAll("img.gb-emoji");
-        for (var i = 0; i < imgs.length; i++) {
-            imgs[i].replaceWith(
-                document.createTextNode(imgs[i].getAttribute("alt") || ""),
-            );
-        }
+    function textOf(root) {
         return root.textContent;
     }
 
@@ -283,119 +206,6 @@
         }, 150);
     }
 
-    function getRecent() {
-        try {
-            var saved = JSON.parse(localStorage.getItem(RECENT_KEY));
-            if (!Array.isArray(saved)) return [];
-            return saved.filter(
-                (alias) => typeof alias === "string" && emoticonLookup[alias],
-            );
-        } catch (_) {
-            return [];
-        }
-    }
-
-    function saveRecent(alias) {
-        var list = getRecent().filter((item) => item !== alias);
-        list.unshift(alias);
-        try {
-            localStorage.setItem(
-                RECENT_KEY,
-                JSON.stringify(list.slice(0, RECENT_MAX)),
-            );
-        } catch (_) {}
-        renderPicker();
-    }
-
-    function insertAlias(alias) {
-        if (!textarea) return;
-        var value = textarea.value;
-        var start =
-            typeof textarea.selectionStart === "number"
-                ? textarea.selectionStart
-                : value.length;
-        var end =
-            typeof textarea.selectionEnd === "number"
-                ? textarea.selectionEnd
-                : value.length;
-        textarea.value = value.slice(0, start) + alias + value.slice(end);
-        textarea.focus();
-        try {
-            textarea.setSelectionRange(
-                start + alias.length,
-                start + alias.length,
-            );
-        } catch (_) {}
-        saveRecent(alias);
-    }
-
-    function emojiCell(alias) {
-        var file = emoticonLookup[alias];
-        if (!file) return null;
-        var cell = document.createElement("button");
-        cell.type = "button";
-        cell.className = "gb-emoji-cell";
-        cell.title = alias;
-        cell.setAttribute("aria-label", `Emoticon ${alias}`);
-        cell.appendChild(emoticonImg(alias, file));
-        cell.addEventListener("click", () => insertAlias(alias));
-        return cell;
-    }
-
-    function renderPicker() {
-        if (!emojiRecent || !emojiPinned) return;
-        emojiRecent.innerHTML = "";
-        var recent = getRecent();
-        if (!recent.length) {
-            var hint = document.createElement("span");
-            hint.className = "gb-emoji-hint";
-            hint.textContent = "Os que você usar aparecem aqui.";
-            emojiRecent.appendChild(hint);
-        }
-        for (var i = 0; i < recent.length; i++) {
-            var recentCell = emojiCell(recent[i]);
-            if (recentCell) emojiRecent.appendChild(recentCell);
-        }
-        emojiPinned.innerHTML = "";
-        for (var j = 0; j < pinnedAliases.length; j++) {
-            var pinnedCell = emojiCell(pinnedAliases[j]);
-            if (pinnedCell) emojiPinned.appendChild(pinnedCell);
-        }
-    }
-
-    function togglePicker(open) {
-        if (!emojiPanel || !emojiBtn) return;
-        var willOpen = typeof open === "boolean" ? open : emojiPanel.hidden;
-        emojiPanel.hidden = !willOpen;
-        emojiBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-    }
-
-    if (emojiBtn && emojiPanel && emoticonPattern) {
-        renderPicker();
-        emojiBtn.addEventListener("click", (evt) => {
-            evt.stopPropagation();
-            togglePicker();
-        });
-        document.addEventListener("click", (evt) => {
-            if (
-                !emojiPanel.hidden &&
-                !emojiPanel.contains(evt.target) &&
-                evt.target !== emojiBtn &&
-                !emojiBtn.contains(evt.target)
-            ) {
-                togglePicker(false);
-            }
-        });
-        document.addEventListener("keydown", (evt) => {
-            if (evt.key === "Escape" && !emojiPanel.hidden) {
-                togglePicker(false);
-            }
-        });
-        form.addEventListener("submit", () => togglePicker(false));
-    } else if (emojiBtn) {
-        emojiBtn.hidden = true;
-    }
-
     if (closeBtn) {
         closeBtn.addEventListener("click", closeDialog);
     }
@@ -406,7 +216,6 @@
     });
 
     dialog.addEventListener("close", () => {
-        togglePicker(false);
         form.reset();
         var errEl = document.getElementById("gb-form-error");
         if (errEl) errEl.textContent = "";
@@ -445,7 +254,7 @@
         var textEl = el.querySelector(".gb-msg-text");
         if (authorEl && textEl) {
             var author = authorEl.textContent;
-            var text = restoreAliases(textEl);
+            var text = textOf(textEl);
             addToPool(author, text);
             emitToDanmaku(author, text);
         }
@@ -471,6 +280,14 @@
     document.addEventListener("DOMContentLoaded", () => {
         initDanmaku();
         startLoop();
+        syncDanmakuVisibility();
+
+        if (card) {
+            new MutationObserver(syncDanmakuVisibility).observe(card, {
+                attributes: true,
+                attributeFilter: ["hidden"],
+            });
+        }
 
         var openBtn = document.querySelector("#guestbook-open");
         if (openBtn) {
