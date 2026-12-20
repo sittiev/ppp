@@ -1,66 +1,66 @@
 {
-  "comment": "Categorias iguais às do Boxshelf (main/covers.js LIBRETRO): ps2, psp, x360, sw = console; pc = Steam/UHQ. libretro_name = arquivo No-Intro exato quando o host de thumbnails está fora e só o espelho GitHub responde.",
-  "games": [
-    {
-      "slug": "cod-black-ops",
-      "title": "Call of Duty: Black Ops",
-      "category": "pc",
-      "appid": 42700
-    },
-    {
-      "slug": "gta-vice-city",
-      "title": "Grand Theft Auto: Vice City",
-      "category": "ps2",
-      "libretro_name": "Grand Theft Auto - Vice City (USA) (v3.00)"
-    },
-    {
-      "slug": "half-life",
-      "title": "Half-Life",
-      "category": "pc",
-      "appid": 70
-    },
-    {
-      "slug": "diablo",
-      "title": "Diablo",
-      "category": "pc"
-    },
-    {
-      "slug": "skate-3",
-      "title": "Skate 3",
-      "category": "x360"
-    },
-    {
-      "slug": "simpsons-hit-and-run",
-      "title": "The Simpsons: Hit & Run",
-      "category": "ps2",
-      "libretro_name": "Simpsons, The - Hit _ Run (USA)"
-    },
-    {
-      "slug": "cod-black-ops-2",
-      "title": "Call of Duty: Black Ops II",
-      "category": "x360"
-    },
-    {
-      "slug": "counter-strike-source",
-      "title": "Counter-Strike: Source",
-      "category": "pc",
-      "appid": 240
-    },
-    {
-      "slug": "pes-6",
-      "title": "Pro Evolution Soccer 6",
-      "category": "psp",
-      "libretro_name": "Winning Eleven - Pro Evolution Soccer 2007 (USA) (En,Es) (v1.01)"
-    },
-    {
-      "slug": "peak",
-      "title": "PEAK",
-      "category": "sw"
-    },
-    {
-      "slug": "hill-climb-racing",
-      "title": "Hill Climb Racing",
-      "category": "pc"
-    }
-  ]
+    "comment": "Categorias iguais às do Boxshelf (main/covers.js LIBRETRO): ps2, psp, x360, sw = console; pc = Steam/UHQ. libretro_name = arquivo No-Intro exato quando o host de thumbnails está fora e só o espelho GitHub responde.",
+    "games": [
+        {
+            "slug": "cod-black-ops",
+            "title": "Call of Duty: Black Ops",
+            "category": "pc",
+            "appid": 42700
+        },
+        {
+            "slug": "gta-vice-city",
+            "title": "Grand Theft Auto: Vice City",
+            "category": "ps2",
+            "libretro_name": "Grand Theft Auto - Vice City (USA) (v3.00)"
+        },
+        {
+            "slug": "half-life",
+            "title": "Half-Life",
+            "category": "pc",
+            "appid": 70
+        },
+        {
+            "slug": "diablo",
+            "title": "Diablo",
+            "category": "pc"
+        },
+        {
+            "slug": "skate-3",
+            "title": "Skate 3",
+            "category": "x360"
+        },
+        {
+            "slug": "simpsons-hit-and-run",
+            "title": "The Simpsons: Hit & Run",
+            "category": "ps2",
+            "libretro_name": "Simpsons, The - Hit _ Run (USA)"
+        },
+        {
+            "slug": "cod-black-ops-2",
+            "title": "Call of Duty: Black Ops II",
+            "category": "x360"
+        },
+        {
+            "slug": "counter-strike-source",
+            "title": "Counter-Strike: Source",
+            "category": "pc",
+            "appid": 240
+        },
+        {
+            "slug": "pes-6",
+            "title": "Pro Evolution Soccer 6",
+            "category": "psp",
+            "libretro_name": "Winning Eleven - Pro Evolution Soccer 2007 (USA) (En,Es) (v1.01)"
+        },
+        {
+            "slug": "peak",
+            "title": "PEAK",
+            "category": "sw"
+        },
+        {
+            "slug": "hill-climb-racing",
+            "title": "Hill Climb Racing",
+            "category": "pc"
+        }
+    ]
 }

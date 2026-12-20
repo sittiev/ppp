@@ -7,11 +7,7 @@
     },
     "files": {
         "ignoreUnknown": false,
-        "includes": [
-            "**",
-            "!public/paint/**",
-            "!public/assets/vendor/**"
-        ]
+        "includes": ["**", "!public/paint", "!public/assets/vendor"]
     },
     "formatter": {
         "enabled": true,
