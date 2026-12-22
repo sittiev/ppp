@@ -203,7 +203,10 @@ atrás de flags, e2e local rápido com stubs de API.
   `src/db/` aplicado; o projeto antigo segue em 402 (reset em 01/01/2027) até o
   backfill dos dados. Com o banco novo, `/api/visitors` volta a renderizar
   `X vendo agora · N visitas · última há Y` e o guestbook/danmaku voltam a
-  aceitar mensagens (histórico antigo fica para o backfill).
+  aceitar mensagens (histórico antigo fica para o backfill). Na Vercel,
+  `PROFILE_DATABASE_URL` tem prioridade sobre `DATABASE_URL` (`src/config.js`)
+  porque o runtime de produção continuava recebendo a URI antiga mesmo após
+  editar a variável e fazer deploy novo.
 
 - Tooltip de visitantes entra com fade-in depois do profile carregar: o logon
   some em `0.5s`, o card entra com `winSkewIn` de `0.45s` e o `MutationObserver`

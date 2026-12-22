@@ -6,7 +6,7 @@ const config = {
     youtubeKey: process.env.YOUTUBE_API_KEY,
     port: Number(process.env.DEFAULT_PORT) || 3000,
     discordUserId: process.env.DISCORD_USER_ID,
-    databaseUrl: process.env.DATABASE_URL,
+    databaseUrl: process.env.PROFILE_DATABASE_URL || process.env.DATABASE_URL,
     visitorSalt: process.env.VISITOR_SALT,
     gamesEnabled: process.env.GAMES_ENABLED === "true",
     customizeEnabled: process.env.CUSTOMIZE_ENABLED === "true",
