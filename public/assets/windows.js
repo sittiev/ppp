@@ -137,12 +137,12 @@
             );
         }
 
-        function hideToDock(keepInDock) {
+        function hideToDock() {
             win.classList.add("is-minimizing");
             afterAnimation(win, () => {
                 win.classList.remove("is-minimizing");
                 win.hidden = true;
-                if (dock) dock.hidden = !keepInDock;
+                if (window.showLogonScreen) window.showLogonScreen();
             });
         }
 
@@ -154,7 +154,7 @@
             win.hidden = false;
             win.classList.remove("is-maximized");
             win.classList.add("is-restoring");
-            setTimeout(() => win.classList.remove("is-restoring"), 220);
+            setTimeout(() => win.classList.remove("is-restoring"), 470);
             if (dock) dock.hidden = true;
             bringToFront(win);
         }
@@ -183,11 +183,11 @@
 
         if (titleBar) titleBar.addEventListener("pointerdown", startDrag);
         if (minimizeButton)
-            minimizeButton.addEventListener("click", () => hideToDock(true));
+            minimizeButton.addEventListener("click", () => hideToDock());
         if (maximizeButton)
             maximizeButton.addEventListener("click", toggleMaximize);
         if (closeButton)
-            closeButton.addEventListener("click", () => hideToDock(true));
+            closeButton.addEventListener("click", () => hideToDock());
         if (dockItem) dockItem.addEventListener("click", restoreWindow);
         window.showMainWindow = restoreWindow;
     }

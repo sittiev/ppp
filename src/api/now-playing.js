@@ -185,7 +185,11 @@ async function getVideoCached(trackKey, artist, title) {
     return videoId;
 }
 
+let startedKey = "";
+let startedAt = null;
+
 async function upsertPlaybackStart(trackKey) {
+    if (startedKey === trackKey && startedAt) return startedAt;
     try {
         await ensureNowPlayingSchema();
         const [row] = await getSql()`
@@ -200,6 +204,8 @@ async function upsertPlaybackStart(trackKey) {
                 end
             returning started_at
         `;
+        startedKey = trackKey;
+        startedAt = row.started_at;
         return row.started_at;
     } catch (error) {
         console.warn("upsertPlaybackStart failed", { error: error.message });

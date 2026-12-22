@@ -1,16 +1,18 @@
 (() => {
     const STORAGE_KEY = "theme-settings";
-    const WALLPAPER_BASE = "assets/images/wallpapers/";
+    const WALLPAPER = "wallpaper-1.jpg";
 
-    let state = {
+    const state = {
         mode: 1,
-        wallpaper: "",
     };
 
     function loadState() {
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) state = { ...state, ...JSON.parse(saved) };
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed?.mode === 2) state.mode = 2;
+            }
         } catch (error) {
             console.warn("[theme] failed to load settings", error);
         }
@@ -27,14 +29,9 @@
     function applyWallpaper() {
         const body = document.body;
         if (!body) return;
-        if (!state.wallpaper) {
-            body.classList.remove("has-wallpaper");
-            body.style.removeProperty("--page-wallpaper");
-            return;
-        }
         body.style.setProperty(
             "--page-wallpaper",
-            `url("${WALLPAPER_BASE}${state.wallpaper}")`,
+            `url("assets/images/wallpapers/${WALLPAPER}")`,
         );
         body.classList.add("has-wallpaper");
     }
@@ -43,14 +40,15 @@
         if (typeof window.setAccentMode === "function") {
             window.setAccentMode(state.mode);
         }
-        if (state.mode === 1 || !state.wallpaper) {
-            if (typeof window.fetchAvatarAccent === "function") {
-                window.fetchAvatarAccent();
-            }
+        if (
+            state.mode === 2 &&
+            typeof window.extractWallpaperAccent === "function"
+        ) {
+            window.extractWallpaperAccent(WALLPAPER);
             return;
         }
-        if (typeof window.extractWallpaperAccent === "function") {
-            window.extractWallpaperAccent(state.wallpaper);
+        if (typeof window.fetchAvatarAccent === "function") {
+            window.fetchAvatarAccent();
         }
     }
 
@@ -61,87 +59,7 @@
         syncControls();
     }
 
-    function setWallpaper(wallpaper) {
-        state.wallpaper = wallpaper;
-        applyWallpaper();
-        if (state.mode === 2) syncAccent();
-        saveState();
-        syncControls();
-    }
-
-    async function fetchWallpapers() {
-        try {
-            const res = await fetch("/api/wallpapers");
-            if (!res.ok) return [];
-            const data = await res.json();
-            return Array.isArray(data.wallpapers) ? data.wallpapers : [];
-        } catch (error) {
-            console.warn("[theme] failed to load wallpapers", error);
-            return [];
-        }
-    }
-
-    function hideWallpaperSection() {
-        const grid = document.getElementById("theme-wallpaper-grid");
-        const section = grid?.closest(".theme-section");
-        if (section) section.hidden = true;
-        const wallpaperMode = document.getElementById("mode-wallpaper");
-        if (wallpaperMode) {
-            wallpaperMode.checked = false;
-            wallpaperMode
-                .closest(".theme-mode-option")
-                ?.setAttribute("hidden", "");
-            const avatarMode = document.getElementById("mode-avatar");
-            if (avatarMode) avatarMode.checked = true;
-        }
-        if (state.mode === 2) setMode(1);
-        if (state.wallpaper) setWallpaper("");
-    }
-
-    function renderWallpapers(wallpapers) {
-        const grid = document.getElementById("theme-wallpaper-grid");
-        if (!grid || !wallpapers.length) return;
-        if (grid.childElementCount) return;
-        const none = document.createElement("button");
-        none.type = "button";
-        none.className = "theme-wallpaper-item theme-wallpaper-none";
-        none.dataset.wallpaper = "";
-        none.setAttribute("role", "option");
-        none.setAttribute("aria-label", "Sem plano de fundo");
-        none.innerHTML = '<span class="theme-wallpaper-none-mark"></span>';
-        none.addEventListener("click", () => setWallpaper(""));
-        grid.appendChild(none);
-        wallpapers.forEach((wallpaper, index) => {
-            const item = document.createElement("button");
-            item.type = "button";
-            item.className = "theme-wallpaper-item";
-            item.dataset.wallpaper = wallpaper;
-            item.setAttribute("role", "option");
-            item.setAttribute("aria-label", `Plano de fundo ${index + 1}`);
-            item.innerHTML = `<img src="${WALLPAPER_BASE}${wallpaper}" alt="" loading="lazy" draggable="false">`;
-            item.addEventListener("click", () => setWallpaper(wallpaper));
-            grid.appendChild(item);
-        });
-    }
-
-    async function loadWallpapers() {
-        const wallpapers = await fetchWallpapers();
-        if (!wallpapers.length) {
-            hideWallpaperSection();
-            return;
-        }
-        if (state.wallpaper && !wallpapers.includes(state.wallpaper)) {
-            setWallpaper("");
-        }
-        renderWallpapers(wallpapers);
-        syncControls();
-    }
-
     function syncControls() {
-        document.querySelectorAll(".theme-wallpaper-item").forEach((item) => {
-            const selected = item.dataset.wallpaper === state.wallpaper;
-            item.setAttribute("aria-selected", selected ? "true" : "false");
-        });
         const avatarMode = document.getElementById("mode-avatar");
         const wallpaperMode = document.getElementById("mode-wallpaper");
         if (avatarMode) avatarMode.checked = state.mode === 1;
@@ -235,7 +153,6 @@
             const menu = document.getElementById("desktop-menu");
             if (menu && !menu.hidden) {
                 menu.hidden = true;
-                return;
             }
         });
     }
@@ -244,7 +161,6 @@
         loadState();
         applyWallpaper();
         syncAccent();
-        loadWallpapers();
         syncControls();
         bindDialog();
         bindDesktopMenu();
@@ -254,7 +170,6 @@
     window.Theme = {
         getState: () => ({ ...state }),
         setMode,
-        setWallpaper,
         init,
     };
 

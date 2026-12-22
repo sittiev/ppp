@@ -1,18 +1,24 @@
 (() => {
     var avatarEl = document.getElementById("discord-avatar");
+    var logonEl = document.getElementById("logon-avatar");
     var DISCORD_USER_ID = null;
     var PLACEHOLDER = "assets/images/avatar.png";
 
     avatarEl.crossOrigin = "anonymous";
 
+    function paint(url) {
+        avatarEl.src = url;
+        if (logonEl) logonEl.src = url;
+    }
+
     function setPlaceholder() {
-        avatarEl.src = PLACEHOLDER;
+        paint(PLACEHOLDER);
         avatarEl.onerror = null;
     }
 
     function setAvatar(url) {
         avatarEl.onerror = setPlaceholder;
-        avatarEl.src = url;
+        paint(url);
     }
 
     function loadAvatar() {
@@ -66,9 +72,12 @@
 
     if (visitorsEl && avatarWrap) {
         var hideTimer = null;
+        var revealTimer = null;
 
         function showVisitors() {
             clearTimeout(hideTimer);
+            clearTimeout(revealTimer);
+            revealTimer = null;
             visitorsEl.classList.remove("is-hidden");
         }
 
@@ -79,8 +88,36 @@
             }, 5000);
         }
 
+        function revealVisitors() {
+            clearTimeout(hideTimer);
+            clearTimeout(revealTimer);
+            visitorsEl.classList.add("is-hidden");
+            void visitorsEl.offsetWidth;
+            revealTimer = setTimeout(() => {
+                revealTimer = null;
+                showVisitors();
+                armHideVisitors();
+            }, 550);
+        }
+
         avatarWrap.addEventListener("mouseenter", showVisitors);
         avatarWrap.addEventListener("mouseleave", armHideVisitors);
+        visitorsEl.classList.add("is-hidden");
         armHideVisitors();
+
+        var card = document.getElementById("conteudo");
+        if (card) {
+            new MutationObserver(() => {
+                if (card.hidden) {
+                    clearTimeout(revealTimer);
+                    revealTimer = null;
+                    return;
+                }
+                revealVisitors();
+            }).observe(card, {
+                attributes: true,
+                attributeFilter: ["hidden"],
+            });
+        }
     }
 })();

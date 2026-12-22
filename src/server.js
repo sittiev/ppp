@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
@@ -45,18 +45,33 @@ app.get("/version.json", (c) =>
 
 app.get("/index.html", (c) => c.redirect("/"));
 
+const sectionGates = [
+    ["games", () => config.gamesEnabled],
+    ["customize", () => config.customizeEnabled],
+    ["retro", () => config.retroEnabled],
+];
+
+function stripDisabledSections(html) {
+    return sectionGates.reduce((output, [name, isEnabled]) => {
+        if (isEnabled()) return output;
+        return output.replace(
+            new RegExp(
+                `[ \\t]*<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->\\n?`,
+                "g",
+            ),
+            "",
+        );
+    }, html);
+}
+
 function sendHtml(c, fileName) {
     try {
-        let html = readFileSync(join(publicDir, fileName), "utf8").replaceAll(
-            "__V__",
-            getBuildInfo().version,
+        const html = stripDisabledSections(
+            readFileSync(join(publicDir, fileName), "utf8").replaceAll(
+                "__V__",
+                getBuildInfo().version,
+            ),
         );
-        if (!config.gamesEnabled) {
-            html = html.replace(
-                /[ \t]*<!-- games:start -->[\s\S]*?<!-- games:end -->\n?/g,
-                "",
-            );
-        }
         return c.html(html, 200, { "Cache-Control": "no-store" });
     } catch (error) {
         console.error("html handler failed", {
@@ -68,6 +83,10 @@ function sendHtml(c, fileName) {
 }
 
 app.get("/", (c) => sendHtml(c, "index.html"));
+app.get("/jogos", (c) => {
+    if (!config.retroEnabled) return c.notFound();
+    return sendHtml(c, "jogos.html");
+});
 
 app.use("*", async (c, next) => {
     await next();
@@ -97,22 +116,6 @@ app.get("/api/now-playing", async (c) => {
             },
             500,
         );
-    }
-});
-
-const wallpaperDir = join(publicDir, "assets", "images", "wallpapers");
-
-app.get("/api/wallpapers", (c) => {
-    try {
-        const wallpapers = readdirSync(wallpaperDir)
-            .filter((name) => /\.(jpe?g|png|gif|webp|avif)$/i.test(name))
-            .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
-        return c.json({ wallpapers }, 200, {
-            "Cache-Control": "public, max-age=60",
-        });
-    } catch (error) {
-        console.error("wallpapers handler failed", { error: error.message });
-        return c.json({ wallpapers: [] }, 200);
     }
 });
 
@@ -377,6 +380,13 @@ app.get("/api/visitors", async (c) => {
         return c.json(stats);
     } catch (error) {
         console.error("visitors handler failed", { error: error.message });
+        if (c.req.header("hx-request") === "true") {
+            return c.html(
+                '<span class="v-stat v-offline">visitas indisponíveis</span>',
+                200,
+                { "Cache-Control": "no-store" },
+            );
+        }
         return c.json(
             {
                 code: "VISITORS_FAILED",

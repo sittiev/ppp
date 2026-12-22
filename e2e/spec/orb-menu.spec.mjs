@@ -22,7 +22,7 @@ test("abre no clique e mostra os itens", async ({ page }) => {
         "true",
     );
     await expect(page.locator("#orb-menu")).toHaveClass(/is-open/);
-    expect(await page.locator(".orb-item").count()).toBe(6);
+    expect(await page.locator(".orb-item").count()).toBe(7);
 });
 
 test("Esc fecha e devolve o foco ao botão", async ({ page }) => {
@@ -60,6 +60,21 @@ test("Jogos só aparece com GAMES_ENABLED=true", async ({ page, request }) => {
     const html = await off.text();
     expect(html).not.toContain("orb-games");
     expect(html).not.toContain("games-dialog");
+});
+
+test("Personalizar só aparece com CUSTOMIZE_ENABLED=true", async ({
+    page,
+    request,
+}) => {
+    await expect(page.locator("#orb-theme")).toHaveCount(1);
+    await expect(page.locator("#theme-dialog")).toHaveCount(1);
+
+    const off = await request.get("http://127.0.0.1:3457/");
+    expect(off.ok()).toBe(true);
+    const html = await off.text();
+    expect(html).not.toContain("orb-theme");
+    expect(html).not.toContain("theme-dialog");
+    expect(html).not.toContain("desktop-personalize");
 });
 
 test("reduced motion abre e fecha sem esperar transição", async ({ page }) => {

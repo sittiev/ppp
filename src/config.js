@@ -9,6 +9,8 @@ const config = {
     databaseUrl: process.env.DATABASE_URL,
     visitorSalt: process.env.VISITOR_SALT,
     gamesEnabled: process.env.GAMES_ENABLED === "true",
+    customizeEnabled: process.env.CUSTOMIZE_ENABLED === "true",
+    retroEnabled: process.env.RETRO_ENABLED === "true",
 };
 
 if (!config.lastfmUser || !config.lastfmKey) {

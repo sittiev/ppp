@@ -1,7 +1,17 @@
 import { defineConfig } from "@playwright/test";
 
-const ENV_ON = { DEFAULT_PORT: "3456", GAMES_ENABLED: "true" };
-const ENV_OFF = { DEFAULT_PORT: "3457", GAMES_ENABLED: "false" };
+const ENV_ON = {
+    DEFAULT_PORT: "3456",
+    GAMES_ENABLED: "true",
+    CUSTOMIZE_ENABLED: "true",
+    RETRO_ENABLED: "true",
+};
+const ENV_OFF = {
+    DEFAULT_PORT: "3457",
+    GAMES_ENABLED: "false",
+    CUSTOMIZE_ENABLED: "false",
+    RETRO_ENABLED: "false",
+};
 
 export default defineConfig({
     testDir: "./spec",

@@ -23,6 +23,45 @@
 		></script>
 	</head>
 	<body>
+		<section class="logon-screen" id="logon-screen" aria-label="Entrada">
+			<div class="logon-pane">
+				<button type="button"
+				        class="logon-tile"
+				        id="logon-tile"
+				        aria-label="Entrar como Rafael"
+				>
+					<span class="logon-frame">
+						<img class="logon-avatar"
+						     id="logon-avatar"
+						     src="assets/images/avatar.png"
+						     alt=""
+						>
+						<img class="logon-frame-overlay"
+						     src="assets/images/frame.webp"
+						     alt=""
+						     aria-hidden="true"
+						>
+					</span>
+					<img class="logon-frame-hat"
+					     src="assets/images/logon/santa-hat.png"
+					     alt=""
+					     aria-hidden="true"
+					>
+				</button>
+				<button type="button" class="logon-enter" id="logon-enter">Entrar</button>
+			</div>
+			<div class="logon-brand" aria-hidden="true">
+				<img class="logon-brand-icon"
+				     src="assets/images/logon/windows-7-flag.webp"
+				     alt=""
+				     width="24"
+				     height="24"
+				>
+				<span class="logon-brand-name">Windows<sup>®</sup> 7</span>
+				<span class="logon-brand-tag">Christmas Edition</span>
+			</div>
+			<div class="logon-shutdown" aria-hidden="true"></div>
+		</section>
 	<div id="window-blur" aria-hidden="true"></div>
 		<nav class="orb-menu" id="orb-menu" aria-label="Menu rápido">
 			<button type="button"
@@ -71,13 +110,28 @@
 							Jogos
 						</button>
 					</li>
+					<!-- retro:start -->
+					<li>
+						<a class="orb-item"
+						   href="/jogos"
+						   target="_blank"
+						   rel="noopener noreferrer"
+						>
+							<img class="orb-icon" src="/assets/images/apps/games.png?v=__V__" alt="" width="18" height="18">
+							Jogos 90s
+							<span class="visually-hidden">(abre em nova aba)</span>
+						</a>
+					</li>
+					<!-- retro:end -->
 					<!-- games:end -->
+					<!-- customize:start -->
 					<li>
 						<button type="button" class="orb-item" id="orb-theme">
 							<img class="orb-icon" src="/assets/images/apps/theme.png" alt="" width="18" height="18">
 							Personalizar
 						</button>
 					</li>
+					<!-- customize:end -->
 					<li>
 						<button type="button" class="orb-item" id="orb-about">
 							<img class="orb-icon" src="/assets/images/apps/about.png" alt="" width="18" height="18">
@@ -135,7 +189,7 @@
 						   id="visitors"
 						   role="tooltip"
 						   hx-get="/api/visitors"
-						   hx-trigger="load, every 10s"
+						   hx-trigger="load, every 30s"
 						   hx-swap="innerHTML"
 						>
 							visitantes…
@@ -174,7 +228,7 @@
 					     id="np-body"
 					     aria-live="polite"
 					     hx-get="/api/now-playing"
-					     hx-trigger="load, every 5s"
+					     hx-trigger="load, every 15s"
 					     hx-swap="innerHTML"
 					     hx-on:htmx:after-swap="updatePlayer(event)"
 					>
@@ -204,24 +258,9 @@
 			</div>
 		</main>
 
-		<div class="aero-dock" id="aero-dock">
-			<button type="button"
-			        class="dock-item"
-			        id="dock-profile"
-			        aria-label="Restaurar janela do Rafael"
-			>
-				<img src="assets/images/system-users.png"
-				     alt=""
-				     aria-hidden="true"
-				     width="24"
-				     height="24"
-				>
-				<span class="dock-label">Rafael</span>
-			</button>
-		</div>
-
 		<!-- biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: 7.css menu pattern -->
 		<ul role="menu" id="desktop-menu" hidden>
+			<!-- customize:start -->
 			<!-- biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: 7.css menu pattern -->
 			<li role="menuitem" tabindex="-1">
 				<button type="button" id="desktop-personalize">
@@ -233,6 +272,7 @@
 					Personalizar
 				</button>
 			</li>
+			<!-- customize:end -->
 		</ul>
 
 		<dialog id="update-dialog"
@@ -996,6 +1036,7 @@
 		</dialog>
 		<!-- games:end -->
 
+		<!-- customize:start -->
 		<dialog id="theme-dialog"
 		        class="window active"
 		        tabindex="-1"
@@ -1018,7 +1059,7 @@
 						>
 						<label for="mode-avatar">
 							<span>Acompanhar o avatar do Discord</span>
-							<small>O acento das janelas segue a cor do avatar. Sem plano de fundo, a página fica branca.</small>
+							<small>O acento das janelas segue a cor do avatar, sobre o plano de fundo do Windows 7.</small>
 						</label>
 					</div>
 					<div class="theme-mode-option">
@@ -1029,20 +1070,13 @@
 						>
 						<label for="mode-wallpaper">
 							<span>Acompanhar o plano de fundo</span>
-							<small>O acento das janelas sai da cor do plano de fundo escolhido. Sem plano de fundo, segue o avatar.</small>
+							<small>O acento das janelas sai da cor do plano de fundo do Windows 7.</small>
 						</label>
 					</div>
 				</fieldset>
-				<fieldset class="theme-section">
-					<legend>Plano de fundo</legend>
-					<div id="theme-wallpaper-grid"
-					     class="theme-wallpaper-grid has-scrollbar"
-					     role="listbox"
-					     aria-label="Planos de fundo"
-					></div>
-				</fieldset>
 			</div>
 		</dialog>
+		<!-- customize:end -->
 
 
 		<div id="np-audio-host">
@@ -1069,6 +1103,7 @@
 		<script src="assets/guestbook.js?v=__V__" defer></script>
 		<script src="assets/vista-scrollbar.js?v=__V__" defer></script>
 		<script src="assets/orb-menu.js?v=__V__" defer></script>
+		<script src="assets/logon.js?v=__V__" defer></script>
 		<!-- neocities:start -->
 		<script src="assets/neocities/config.js?v=__V__" defer></script>
 		<script src="assets/neocities/micro.js?v=__V__" defer></script>

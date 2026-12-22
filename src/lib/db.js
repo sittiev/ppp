@@ -13,6 +13,19 @@ export function getSql() {
     return sql;
 }
 
+const applied = new Map();
+
 export async function runSqlFile(name) {
-    await getSql().query(readFileSync(join(dbDir, name), "utf8"));
+    if (!applied.has(name)) {
+        applied.set(
+            name,
+            getSql()
+                .query(readFileSync(join(dbDir, name), "utf8"))
+                .catch((error) => {
+                    applied.delete(name);
+                    throw error;
+                }),
+        );
+    }
+    await applied.get(name);
 }

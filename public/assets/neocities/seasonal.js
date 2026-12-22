@@ -4,7 +4,6 @@
 
     var SPRITES = "assets/images/neocities/sprites.png";
     var LIGHTS_BASE = "assets/images/neocities/titlebar-lights/";
-    var LIGHTS_3D_BASE = `${LIGHTS_BASE}3d/`;
     var LIGHTS_VARIANTS = [
         "classic",
         "ice",
@@ -12,34 +11,7 @@
         "tinsel",
         "candy",
         "stars",
-        "baubles3d",
-        "snowflakes3d",
-        "stars3d",
     ];
-    var BAUBLE_COLORS = ["red", "gold", "blue", "green", "pearl"];
-    var LIGHTS_3D = {
-        baubles3d: {
-            kind: "bauble",
-            edge: 6,
-            side: 2,
-            sizes: [16, 21, 14, 23, 17, 19],
-            dur: [2.3, 2.8, 2.5, 3.1],
-        },
-        snowflakes3d: {
-            kind: "snowflake",
-            edge: 5,
-            side: 1,
-            sizes: [14, 19, 12, 17, 15],
-            dur: [4.2, 5.1, 3.6, 4.7],
-        },
-        stars3d: {
-            kind: "star",
-            edge: 6,
-            side: 2,
-            sizes: [14, 18, 12, 20, 15, 17],
-            dur: [2.4, 2.9, 2.6, 3.2],
-        },
-    };
     var SPRITE_SIZE = 16;
     var SPRITE_FRAMES = 4;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -333,70 +305,6 @@
         else overlay.start();
     });
 
-    function render3dLights(lights, name) {
-        var config = LIGHTS_3D[name];
-        lights.classList.add("nb-lights-3d");
-        var frame = document.createElement("div");
-        frame.className = "nb-3d-frame";
-        lights.appendChild(frame);
-
-        var items = [];
-        function edgeX(i, count) {
-            return `${(8 + (i * 84) / Math.max(1, count - 1)).toFixed(2)}%`;
-        }
-        for (var i = 0; i < config.edge; i += 1) {
-            items.push({ x: edgeX(i, config.edge), y: "0%" });
-        }
-        for (var j = 0; j < config.edge; j += 1) {
-            items.push({ x: edgeX(j, config.edge), y: "100%" });
-        }
-        var sideY = config.side === 1 ? ["50%"] : ["33%", "67%"];
-        sideY.forEach((y) => {
-            items.push({ x: "0%", y: y });
-            items.push({ x: "100%", y: y });
-        });
-
-        items.forEach((pos, index) => {
-            var orn = document.createElement("span");
-            var kind = config.kind;
-            orn.className = `nb-orn nb-orn-${kind}`;
-            orn.style.left = pos.x;
-            orn.style.top = pos.y;
-            var size =
-                config.sizes[index % config.sizes.length] +
-                (kind === "bauble" && index % 3 === 0 ? 2 : 0);
-            orn.style.setProperty("--size", `${size}px`);
-            var dur = config.dur[index % config.dur.length];
-            orn.style.setProperty("--dur", `${dur}s`);
-            orn.style.setProperty(
-                "--delay",
-                `-${((index * 0.43) % dur).toFixed(2)}s`,
-            );
-            var imgName = `${kind}.png`;
-            if (kind === "bauble") {
-                imgName = `ornament-${BAUBLE_COLORS[index % BAUBLE_COLORS.length]}.png`;
-            }
-            orn.style.setProperty(
-                "--img",
-                `url("${LIGHTS_3D_BASE}${imgName}")`,
-            );
-            var dir = index % 2 === 0 ? 1 : -1;
-            orn.style.setProperty(
-                "--ry1",
-                `${dir * (kind === "star" ? 30 : 13)}deg`,
-            );
-            orn.style.setProperty(
-                "--ry2",
-                `${dir * (kind === "star" ? -30 : -13)}deg`,
-            );
-            orn.style.setProperty("--rx1", `${index % 3 === 0 ? 8 : -6}deg`);
-            orn.style.setProperty("--rx2", `${index % 3 === 0 ? -8 : 6}deg`);
-            orn.style.setProperty("--z1", `${index % 2 === 0 ? 6 : 10}px`);
-            orn.style.setProperty("--z2", `${index % 2 === 0 ? 20 : 16}px`);
-            frame.appendChild(orn);
-        });
-    }
-
     function addTitleLights() {
         if (seasonId !== "natal") return;
         var titleBar = document.querySelector(".card-window > .title-bar");
@@ -407,19 +315,15 @@
         lights.className = "nb-title-lights";
         lights.dataset.variant = variant.name;
         lights.setAttribute("aria-hidden", "true");
-        if (LIGHTS_3D[variant.name]) {
-            render3dLights(lights, variant.name);
-        } else {
-            lights.style.setProperty(
-                "--nb-lights",
-                `url("${LIGHTS_BASE}${variant.name}.png")`,
-            );
-            ["top", "right", "bottom", "left"].forEach((edge) => {
-                var strip = document.createElement("span");
-                strip.className = `nb-light nb-light-${edge}`;
-                lights.appendChild(strip);
-            });
-        }
+        lights.style.setProperty(
+            "--nb-lights",
+            `url("${LIGHTS_BASE}${variant.name}.png")`,
+        );
+        ["top", "right", "bottom", "left"].forEach((edge) => {
+            var strip = document.createElement("span");
+            strip.className = `nb-light nb-light-${edge}`;
+            lights.appendChild(strip);
+        });
         titleBar.appendChild(lights);
         if (window.console?.info) {
             console.info(
